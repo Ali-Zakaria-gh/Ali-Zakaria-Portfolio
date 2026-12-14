@@ -35,7 +35,11 @@ export function initProjects(projects, { showToast, onClearSkill }) {
 
   const lightbox = document.getElementById("lightbox-modal");
   const lbImg = document.getElementById("lightbox-img");
+  const lbSpinner = document.getElementById("lightbox-spinner");
   const lbCounter = document.getElementById("lightbox-counter");
+  const lbCaption = document.getElementById("lightbox-caption");
+  const lbPrevBtn = document.getElementById("lightbox-prev");
+  const lbNextBtn = document.getElementById("lightbox-next");
 
   const categories = ["All", ...new Set(projects.flatMap((p) => p.category))];
 
@@ -92,11 +96,19 @@ export function initProjects(projects, { showToast, onClearSkill }) {
         const interactiveBadge = p.interactive
           ? `<span class="badge-interactive">⚡ ${t("projects.interactiveBadge")}</span>`
           : "";
-        const liveBtn = p.live
-          ? `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-primary">${t("projects.live")} ↗</a>`
+        const hasTry = Boolean(p.interactive);
+        const hasLive = Boolean(p.live);
+        const singlePrimary = (hasTry && !hasLive) || (!hasTry && hasLive);
+        const primarySpan = singlePrimary ? " span-full" : "";
+
+        const tryBtn = hasTry
+          ? `<button type="button" class="btn btn-accent-outline${primarySpan}" data-try-demo="${p.slug}">⚡ ${t("projects.tryIt")}</button>`
           : "";
-        const tryBtn = p.interactive
-          ? `<button type="button" class="btn btn-xs btn-accent-outline" data-try-demo="${p.slug}">⚡ ${t("projects.tryIt")}</button>`
+        const liveBtn = hasLive
+          ? `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="btn btn-primary${primarySpan}">${t("projects.live")} ↗</a>`
+          : "";
+        const primaryRow = hasTry || hasLive
+          ? `<div class="card-actions-row">${tryBtn}${liveBtn}</div>`
           : "";
         const archLine = p.architecture?.length
           ? `<div class="card-arch-line engineer-only">${p.architecture.join(" → ")}</div>`
@@ -116,11 +128,12 @@ export function initProjects(projects, { showToast, onClearSkill }) {
               ${archLine}
               <div class="card-tech">${chips}</div>
               <div class="mini-demo-slot" data-demo-slot="${p.slug}" hidden></div>
-              <div class="card-actions">
-                ${tryBtn}
-                ${liveBtn}
-                <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="btn btn-xs">${t("projects.github")}</a>
-                <button type="button" class="btn btn-xs btn-ghost" data-open-modal="${p.slug}">${t("projects.details")}</button>
+              <div class="card-actions-grid">
+                ${primaryRow}
+                <div class="card-actions-row">
+                  <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="btn">${t("projects.github")}</a>
+                  <button type="button" class="btn btn-ghost" data-open-modal="${p.slug}">${t("projects.details")}</button>
+                </div>
               </div>
             </div>
           </article>
@@ -243,9 +256,9 @@ export function initProjects(projects, { showToast, onClearSkill }) {
       : "";
 
     const galleryHtml = p.gallery?.length
-      ? `<div class="modal-gallery">${p.gallery
-          .map((src, i) => `<button type="button" class="gallery-thumb" data-lb-idx="${i}" aria-label="View screenshot ${i + 1}"><img src="${src}" alt="${p.title} screenshot ${i + 1}" loading="lazy" decoding="async"></button>`)
-          .join("")}</div>`
+      ? `<div class="modal-section" id="modal-gallery-section"><h3>${t("projects.modal.gallery")}</h3><div class="modal-gallery">${p.gallery
+          .map((src, i) => `<button type="button" class="gallery-thumb" data-lb-src="${src}" aria-label="View screenshot ${i + 1}"><img src="${src}" alt="${p.title} screenshot ${i + 1}" decoding="async"></button>`)
+          .join("")}</div></div>`
       : "";
 
     const codeHtml = p.codeSnippet?.code
@@ -269,7 +282,7 @@ export function initProjects(projects, { showToast, onClearSkill }) {
       ${challengesHtml ? `<div class="modal-section engineer-only"><h3>${t("projects.modal.challenges")}</h3>${challengesHtml}</div>` : ""}
       ${codeHtml ? `<div class="modal-section engineer-only"><h3>${t("projects.modal.code")}</h3>${codeHtml}</div>` : ""}
       ${featuresHtml ? `<div class="modal-section"><h3>${t("projects.modal.features")}</h3>${featuresHtml}</div>` : ""}
-      ${galleryHtml ? `<div class="modal-section"><h3>${t("projects.modal.gallery")}</h3>${galleryHtml}</div>` : ""}
+      ${galleryHtml}
       <div class="modal-section">
         <h3>${t("projects.modal.links")}</h3>
         <div class="card-actions">
@@ -280,8 +293,21 @@ export function initProjects(projects, { showToast, onClearSkill }) {
       </div>
     `;
 
-    modalBody.querySelectorAll("[data-lb-idx]").forEach((btn) => {
-      btn.addEventListener("click", () => openLightbox(p.gallery, Number(btn.dataset.lbIdx), p.title));
+    // Never render a broken thumbnail; hide Screenshots section if none remain
+    const gallerySection = modalBody.querySelector("#modal-gallery-section");
+    modalBody.querySelectorAll(".gallery-thumb").forEach((btn) => {
+      const img = btn.querySelector("img");
+      img?.addEventListener("error", () => {
+        btn.remove();
+        if (gallerySection && !gallerySection.querySelector(".gallery-thumb")) {
+          gallerySection.hidden = true;
+        }
+      });
+      btn.addEventListener("click", () => {
+        const validSrcs = Array.from(modalBody.querySelectorAll(".gallery-thumb")).map((b) => b.dataset.lbSrc);
+        const clickedIdx = Math.max(0, validSrcs.indexOf(btn.dataset.lbSrc));
+        openLightbox(validSrcs, clickedIdx, p.title);
+      });
     });
 
     modalBody.querySelector("#copy-project-link-btn")?.addEventListener("click", async () => {
@@ -313,21 +339,46 @@ export function initProjects(projects, { showToast, onClearSkill }) {
   }
 
   function openLightbox(images, index, title) {
+    if (!images.length) return;
     lbImages = images;
     lbIdx = index;
-    updateLightbox(title);
+    const single = images.length <= 1;
+    if (lbPrevBtn) lbPrevBtn.hidden = single;
+    if (lbNextBtn) lbNextBtn.hidden = single;
     lightbox.hidden = false;
+    updateLightbox(title);
   }
 
   function updateLightbox(title = "") {
     if (!lbImages.length) return;
-    lbImg.src = lbImages[lbIdx];
+    lbImg.classList.add("is-loading");
+    if (lbSpinner) lbSpinner.hidden = false;
+
+    const targetSrc = lbImages[lbIdx];
+    const finish = () => {
+      lbImg.classList.remove("is-loading");
+      if (lbSpinner) lbSpinner.hidden = true;
+    };
+
+    lbImg.onload = finish;
+    lbImg.onerror = finish;
+    lbImg.src = targetSrc;
     lbImg.alt = `${title} screenshot ${lbIdx + 1}`;
+    if (lbImg.complete && lbImg.naturalWidth > 0) finish();
+
     lbCounter.textContent = `${lbIdx + 1} / ${lbImages.length}`;
+    if (lbCaption) lbCaption.textContent = title;
   }
 
   function closeLightbox() {
     lightbox.hidden = true;
+    lbImg.src = "";
+  }
+
+  function stepLightbox(delta) {
+    if (lbImages.length <= 1) return;
+    lbIdx = (lbIdx + delta + lbImages.length) % lbImages.length;
+    updateLightbox(openProject?.title || "");
   }
 
   modalCloseBtn?.addEventListener("click", closeModal);
@@ -336,14 +387,8 @@ export function initProjects(projects, { showToast, onClearSkill }) {
   });
 
   document.getElementById("lightbox-close")?.addEventListener("click", closeLightbox);
-  document.getElementById("lightbox-prev")?.addEventListener("click", () => {
-    lbIdx = (lbIdx - 1 + lbImages.length) % lbImages.length;
-    updateLightbox(openProject?.title || "");
-  });
-  document.getElementById("lightbox-next")?.addEventListener("click", () => {
-    lbIdx = (lbIdx + 1) % lbImages.length;
-    updateLightbox(openProject?.title || "");
-  });
+  lbPrevBtn?.addEventListener("click", () => stepLightbox(-1));
+  lbNextBtn?.addEventListener("click", () => stepLightbox(1));
   lightbox?.addEventListener("click", (e) => {
     if (e.target === lightbox) closeLightbox();
   });
@@ -353,23 +398,18 @@ export function initProjects(projects, { showToast, onClearSkill }) {
   lightbox?.addEventListener("touchend", (e) => {
     const diff = e.changedTouches[0].screenX - touchStartX;
     if (Math.abs(diff) > 40) {
-      lbIdx = diff > 0 ? (lbIdx - 1 + lbImages.length) % lbImages.length : (lbIdx + 1) % lbImages.length;
-      updateLightbox(openProject?.title || "");
+      const isRtl = document.documentElement.dir === "rtl";
+      stepLightbox((diff > 0) !== isRtl ? -1 : 1);
     }
   });
 
   // Focus trap & keyboard handling for modal & lightbox
   document.addEventListener("keydown", (e) => {
     if (!lightbox.hidden) {
+      const isRtl = document.documentElement.dir === "rtl";
       if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") {
-        lbIdx = (lbIdx - 1 + lbImages.length) % lbImages.length;
-        updateLightbox(openProject?.title || "");
-      }
-      if (e.key === "ArrowRight") {
-        lbIdx = (lbIdx + 1) % lbImages.length;
-        updateLightbox(openProject?.title || "");
-      }
+      if (e.key === "ArrowLeft") stepLightbox(isRtl ? 1 : -1);
+      if (e.key === "ArrowRight") stepLightbox(isRtl ? -1 : 1);
       return;
     }
 

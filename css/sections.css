@@ -210,6 +210,23 @@
   transition: opacity 320ms var(--ease);
 }
 
+html:not([data-theme="light"]) .ai-frame .ai-photo-layer img {
+  filter: brightness(0.92);
+}
+
+html:not([data-theme="light"]) .ai-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 13, 18, 0.58) 0%, transparent 46%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+html:not([data-theme="light"]) .ai-frame.is-live-cam::after {
+  opacity: 0;
+}
+
 .ai-svg-hud {
   position: absolute;
   inset: 0;
@@ -393,9 +410,11 @@
 }
 
 .hero-tagline {
-  font-size: clamp(1.25rem, 2.6vw, 1.8rem);
+  font-size: clamp(1.25rem, 2.5vw, 1.72rem);
   font-weight: 600;
   margin-block-end: 14px;
+  text-wrap: balance;
+  max-width: 28ch;
 }
 
 .hero-bio {
@@ -716,8 +735,13 @@
     font-size: 0.96rem;
     gap: 8px;
   }
-  .projects-grid {
+  .projects-grid,
+  .contact-grid {
     grid-template-columns: 1fr;
+  }
+  .visitor-bar {
+    width: 100%;
+    justify-content: flex-start;
   }
   .gesture-desktop-only {
     display: none;
