@@ -25,13 +25,25 @@
       "ctaCv": "Download CV",
       "ctaGesture": "Navigate with your hand",
       "gesturePrivacy": "100% on-device camera processing. No video is ever uploaded.",
-      "gestureMobileNote": "Hand-gesture navigation is available on desktop browsers with a webcam."
+      "gestureMobileNote": "Hand-gesture navigation is available on desktop browsers with a webcam.",
+      "visitorPrompt": "I'm a →",
+      "visitorRecruiter": "Recruiter",
+      "visitorEngineer": "Engineer",
+      "visitorCurious": "Just curious",
+      "curiousHint": "Try these interactive demos live ⚡"
+    },
+    "impact": {
+      "projects": "Projects Built",
+      "tests": "Automated Tests",
+      "aiModels": "In-Browser AI Models",
+      "domains": "Tech Domains"
     },
     "stack": {
       "eyebrow": "VERIFIED BY CODE",
       "title": "Tech Stack",
       "subtitle": "Hover any skill to highlight matching projects. Click to filter the showcase.",
-      "clearFilter": "Clear skill filter"
+      "clearFilter": "Clear skill filter",
+      "usedIn": "Used in {n} projects"
     },
     "projects": {
       "eyebrow": "INTERACTIVE SHOWCASE",
@@ -110,7 +122,9 @@
       "linkedinLabel": "LinkedIn",
       "linkedinSub": "Connect professionally",
       "emailLabel": "Email",
-      "phoneLabel": "Phone / WhatsApp",
+      "whatsappLabel": "WhatsApp",
+      "whatsappSub": "Message directly on WhatsApp",
+      "whatsappBtn": "Chat on WhatsApp ↗",
       "copy": "Copy",
       "copied": "Copied ✓",
       "waveGreeting": "Hey! Let's talk — email copied ✓"
@@ -143,7 +157,8 @@
         "sections": "Sections",
         "actions": "Quick Actions"
       },
-      "easterEgg": "Access granted ✓ — let's talk! Scrolling to Contact…"
+      "easterEgg": "Access granted ✓ — let's talk! Scrolling to Contact…",
+      "firstVisitTip": "Tip: press Ctrl+K — you're on a developer's site 😉"
     }
   },
   "ar": {
@@ -163,7 +178,7 @@
     "hero": {
       "eyebrow": "لا تقرأ ملف أعمالي. شغّله وجرّبه.",
       "name": "علي زكريا",
-      "title": "طالب علوم حاسب ومطور برمجيات متكامل (Full-Stack)",
+      "title": "طالب علوم حاسب ومطور ويب متكامل",
       "tagline": "أبني أنظمة ترى، تفكّر، وتشرح نفسها.",
       "bio": "متخصص في تطوير تطبيقات الويب المتكاملة، والذكاء الاصطناعي داخل المتصفح، وأدوات علوم الحاسب التفاعلية باستخدام ASP.NET Core وDjango وPHP وJava وJavaScript.",
       "ctaProjects": "استعرض المشاريع",
@@ -172,13 +187,25 @@
       "ctaCv": "تحميل السيرة الذاتية",
       "ctaGesture": "تصفّح بيدك",
       "gesturePrivacy": "المعالجة تتم 100% على جهازك. لا يتم رفع أي فيديو أبداً.",
-      "gestureMobileNote": "التحكم بإشارات اليد متاح على متصفحات الكمبيوتر المزودة بكاميرا."
+      "gestureMobileNote": "التحكم بإشارات اليد متاح على متصفحات الكمبيوتر المزودة بكاميرا.",
+      "visitorPrompt": "أنا ←",
+      "visitorRecruiter": "مسؤول توظيف",
+      "visitorEngineer": "مهندس برمجيات",
+      "visitorCurious": "فضولي أستكشف",
+      "curiousHint": "جرّب هذه المشاريع التفاعلية مباشرة ⚡"
+    },
+    "impact": {
+      "projects": "مشاريع منجزة",
+      "tests": "اختباراً آلياً",
+      "aiModels": "نماذج AI بالمتصفح",
+      "domains": "مجالات تقنية"
     },
     "stack": {
       "eyebrow": "موثّق بالكود",
       "title": "المهارات والتقنيات",
       "subtitle": "مرّر المؤشر على أي مهارة لإبراز المشاريع التي تستخدمها، أو اضغط لفلترة المعرض.",
-      "clearFilter": "إلغاء فلتر المهارة"
+      "clearFilter": "إلغاء فلتر المهارة",
+      "usedIn": "مستخدم في {n} مشاريع"
     },
     "projects": {
       "eyebrow": "معرض تفاعلي",
@@ -257,8 +284,10 @@
       "linkedinLabel": "LinkedIn",
       "linkedinSub": "تواصل مهنياً",
       "emailLabel": "البريد الإلكتروني",
-      "phoneLabel": "الهاتف / واتساب",
-      "copy": "نسخ",
+      "whatsappLabel": "واتساب",
+      "whatsappSub": "تواصل معي مباشرة عبر واتساب",
+      "whatsappBtn": "محادثة واتساب ↗",
+      "copy": "Copy",
       "copied": "تم النسخ ✓",
       "waveGreeting": "أهلاً بك! تم نسخ البريد الإلكتروني ✓"
     },
@@ -290,7 +319,8 @@
         "sections": "الأقسام",
         "actions": "أوامر سريعة"
       },
-      "easterEgg": "تم منح الصلاحية ✓ — يسعدني تواصلك! جاري الانتقال لقسم التواصل…"
+      "easterEgg": "تم منح الصلاحية ✓ — يسعدني تواصلك! جاري الانتقال لقسم التواصل…",
+      "firstVisitTip": "تلميح: اضغط Ctrl+K — أنت في موقع مبرمج 😉"
     }
   }
 }

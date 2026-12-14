@@ -1,4 +1,4 @@
-import { pick } from "./i18n.js";
+import { pick, t } from "./i18n.js";
 
 let skillsData = null;
 let activeSkill = null;
@@ -11,22 +11,24 @@ export async function initStack(projects, { onHoverSkill, onSelectSkill }) {
     const grid = document.getElementById("stack-grid");
     if (!grid || !skillsData) return;
 
+    const tooltipTpl = t("stack.usedIn");
+
     grid.innerHTML = skillsData.groups
       .map((group) => {
         const chips = group.skills
           .map((skill) => {
             const count = projects.filter((p) => p.tech.includes(skill)).length;
             const activeCls = activeSkill === skill ? " is-active" : "";
+            const tooltip = typeof tooltipTpl === "string" ? tooltipTpl.replace("{n}", String(count)) : `Used in ${count} projects`;
             return `
-              <button type="button" class="chip chip-interactive${activeCls}" data-skill="${skill}">
+              <button type="button" class="chip chip-interactive${activeCls}" dir="ltr" data-skill="${skill}" data-tooltip="${tooltip}" aria-label="${skill} — ${tooltip}">
                 <span>${skill}</span>
-                <span class="chip-count">${count}</span>
               </button>
             `;
           })
           .join("");
         return `
-          <div class="stack-card reveal is-visible">
+          <div class="stack-card">
             <h3>${pick(group.label)}</h3>
             <div class="stack-chips">${chips}</div>
           </div>
@@ -50,7 +52,10 @@ export async function initStack(projects, { onHoverSkill, onSelectSkill }) {
 
   render();
 
+  const flatSkills = skillsData.groups.flatMap((g) => g.skills);
+
   return {
+    skillsList: flatSkills,
     rerender: render,
     clearActive() {
       activeSkill = null;

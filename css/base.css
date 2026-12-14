@@ -98,12 +98,12 @@ button {
 }
 
 .section {
-  padding-block: clamp(64px, 8vw, 108px);
+  padding-block: clamp(56px, 8vh, 96px);
 }
 
 .section-header {
   max-width: 680px;
-  margin-block-end: 40px;
+  margin-block-end: 32px;
 }
 
 .eyebrow {
@@ -135,6 +135,13 @@ button {
 
 .mono {
   font-family: var(--font-mono);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .sr-only {

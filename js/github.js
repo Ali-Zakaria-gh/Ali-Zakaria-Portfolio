@@ -1,19 +1,37 @@
 import { CONFIG } from "./config.js";
 
-const CACHE_KEY = "az_github_stats_v1";
+const CACHE_KEY = "az_github_stats_v2";
 const TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
+const EXCLUDED_REPOS = new Set(["ali-zakaria-portfolio", "ali-zakaria-gh.github.io"]);
 
 export async function initGitHubStats() {
   const reposEl = document.getElementById("stat-repos");
+  const starsCard = document.getElementById("stat-stars-card");
   const starsEl = document.getElementById("stat-stars");
   const langsEl = document.getElementById("stat-langs");
   const latestEl = document.getElementById("stat-latest");
+  const heatmapCard = document.getElementById("github-heatmap-card");
+  const heatmapImg = document.getElementById("github-heatmap-img");
+
+  if (heatmapImg) {
+    heatmapImg.src = `https://ghchart.rshah.org/22D3EE/${CONFIG.GITHUB_USERNAME}`;
+    heatmapImg.addEventListener("error", () => {
+      if (heatmapCard) heatmapCard.hidden = true;
+    });
+  }
 
   const render = (data) => {
     if (reposEl) reposEl.textContent = String(data.publicRepos ?? "9+");
-    if (starsEl) starsEl.textContent = String(data.totalStars ?? 0);
-    if (langsEl) langsEl.textContent = data.topLangs || "C#, Python, PHP, Java, JS";
-    if (latestEl) latestEl.textContent = data.latestRepo || "Ali-Zakaria-gh";
+    if (starsCard && starsEl) {
+      if (Number(data.totalStars) > 0) {
+        starsCard.hidden = false;
+        starsEl.textContent = String(data.totalStars);
+      } else {
+        starsCard.hidden = true;
+      }
+    }
+    if (langsEl) langsEl.textContent = data.topLangs || "ASP.NET · Django · PHP · Java · JS";
+    if (latestEl) latestEl.textContent = data.latestRepo || "CafeSign-AI";
   };
 
   try {
@@ -46,11 +64,13 @@ export async function initGitHubStats() {
       .map(([l]) => l)
       .join(" · ");
 
+    const latestNonPortfolio = repos.find((r) => !EXCLUDED_REPOS.has((r.name || "").toLowerCase()));
+
     const data = {
       publicRepos: user.public_repos,
       totalStars,
       topLangs: topLangs || "JS · PHP · Python · Java",
-      latestRepo: repos[0]?.name || "—",
+      latestRepo: latestNonPortfolio?.name || repos[0]?.name || "CafeSign-AI",
     };
 
     localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
@@ -58,9 +78,9 @@ export async function initGitHubStats() {
   } catch {
     render({
       publicRepos: "9+",
-      totalStars: "—",
+      totalStars: 0,
       topLangs: "ASP.NET · Django · PHP · Java · JS",
-      latestRepo: "github.com/" + CONFIG.GITHUB_USERNAME,
+      latestRepo: "CafeSign-AI",
     });
   }
 }

@@ -1,6 +1,6 @@
 import { CONFIG } from "./config.js";
 import { initTheme, toggleTheme } from "./theme.js";
-import { initMode, toggleMode } from "./mode.js";
+import { initMode, setMode, toggleMode } from "./mode.js";
 import { initI18n, onLangChange, t, toggleLang } from "./i18n.js";
 import { initReveal } from "./reveal.js";
 import { initHeroCanvas } from "./hero-canvas.js";
@@ -17,7 +17,7 @@ function showToast(message) {
   el.className = "toast";
   el.textContent = message;
   container.appendChild(el);
-  setTimeout(() => el.remove(), 3200);
+  setTimeout(() => el.remove(), 3800);
 }
 
 async function copyText(text, successMsg) {
@@ -38,8 +38,7 @@ function renderJourney() {
   container.innerHTML = items
     .map(
       (item) => `
-      <article class="timeline-item reveal is-visible">
-        <span class="timeline-dot" aria-hidden="true"></span>
+      <article class="timeline-item">
         <div class="timeline-period">${item.period}</div>
         <h3>${item.title}</h3>
         <div class="timeline-org">${item.org}</div>
@@ -50,26 +49,144 @@ function renderJourney() {
     .join("");
 }
 
+/**
+ * Accurate ScrollSpy: highlights NO nav link while in the Hero,
+ * and highlights the exact section currently in view.
+ */
 function initScrollSpy() {
-  const sections = document.querySelectorAll("main section[id]");
-  const navLinks = document.querySelectorAll(".nav-links .nav-link");
+  const sections = Array.from(document.querySelectorAll("main section[id]"));
+  const navLinks = Array.from(document.querySelectorAll(".nav-links .nav-link"));
   if (!sections.length || !navLinks.length) return;
+
+  function update() {
+    const scrollPos = window.scrollY + 140;
+    const firstSectionTop = sections[0]?.offsetTop ?? 500;
+
+    if (scrollPos < firstSectionTop) {
+      navLinks.forEach((a) => a.classList.remove("is-active"));
+      return;
+    }
+
+    let currentId = "";
+    for (const sec of sections) {
+      if (sec.offsetTop <= scrollPos) currentId = sec.id;
+    }
+
+    navLinks.forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("href") === `#${currentId}`);
+    });
+  }
+
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
+function initImpactMetrics(projects) {
+  const totalProjects = projects.length;
+  const totalTests = projects.reduce((sum, p) => sum + (p.metrics?.tests || 0), 0);
+  const totalAi = projects.reduce((sum, p) => sum + (p.metrics?.aiModels || 0), 0);
+  const totalDomains = new Set(projects.flatMap((p) => p.category)).size + 1; // +1 for Security/OS depth
+
+  const setTarget = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.dataset.countTarget = String(val);
+      el.textContent = String(val);
+    }
+  };
+  setTarget("metric-projects", totalProjects);
+  setTarget("metric-tests", totalTests || 58);
+  setTarget("metric-ai", totalAi || 2);
+  setTarget("metric-domains", Math.min(totalDomains, 5));
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const grid = document.getElementById("impact-grid");
+  if (!grid || prefersReduced || !("IntersectionObserver" in window)) return;
 
   const io = new IntersectionObserver(
     (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = entry.target.id;
-          navLinks.forEach((a) => {
-            a.classList.toggle("is-active", a.getAttribute("href") === `#${id}`);
-          });
-        }
+      if (!entries[0]?.isIntersecting) return;
+      io.disconnect();
+      grid.querySelectorAll("[data-count-target]").forEach((el) => {
+        const target = Number(el.dataset.countTarget);
+        const start = performance.now();
+        const duration = 650;
+        const step = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          el.textContent = String(Math.round(target * p));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
       });
     },
-    { rootMargin: "-40% 0px -50% 0px" }
+    { threshold: 0.3 }
   );
+  io.observe(grid);
+}
 
-  sections.forEach((s) => io.observe(s));
+function initTypingLabel() {
+  const el = document.getElementById("ai-typing-label");
+  if (!el) return;
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fullText = "detected: Ali Zakaria · Full-Stack Developer · conf 0.998";
+  if (prefersReduced) {
+    el.textContent = fullText;
+    return;
+  }
+  el.textContent = "";
+  let i = 0;
+  const timer = setInterval(() => {
+    el.textContent += fullText[i++];
+    if (i >= fullText.length) clearInterval(timer);
+  }, 24);
+}
+
+function initVisitorSelector() {
+  const pills = document.querySelectorAll("[data-visitor]");
+  const syncPills = (activeVal) => {
+    pills.forEach((b) => b.classList.toggle("is-active", b.dataset.visitor === activeVal));
+  };
+
+  syncPills(document.documentElement.dataset.mode || "recruiter");
+
+  pills.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const role = btn.dataset.visitor;
+      syncPills(role);
+      if (role === "engineer") {
+        setMode("engineer");
+      } else if (role === "recruiter") {
+        setMode("recruiter");
+      } else if (role === "curious") {
+        setMode("recruiter");
+        showToast(t("hero.curiousHint"));
+        document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+        document.querySelectorAll(".project-card").forEach((card) => {
+          card.classList.remove("is-curious-pulse");
+          if (card.querySelector(".badge-interactive")) {
+            void card.offsetWidth;
+            card.classList.add("is-curious-pulse");
+          }
+        });
+      }
+    });
+  });
+
+  // Sync back when navbar Recruiter/Engineer toggle is clicked
+  document.querySelectorAll("[data-mode-btn]").forEach((navBtn) => {
+    navBtn.addEventListener("click", () => syncPills(navBtn.dataset.modeBtn));
+  });
+}
+
+function initFirstVisitTip() {
+  const KEY = "az_seen_ctrlk_tip";
+  if (window.innerWidth <= 900 || localStorage.getItem(KEY)) return;
+  setTimeout(() => {
+    if (!localStorage.getItem(KEY)) {
+      localStorage.setItem(KEY, "1");
+      showToast(t("palette.firstVisitTip"));
+    }
+  }, 4000);
 }
 
 function initMobileMenu() {
@@ -103,14 +220,9 @@ function bindConfigLinks() {
   const emailText = document.getElementById("contact-email-text");
   if (emailText) emailText.textContent = CONFIG.EMAIL;
   document.getElementById("mailto-link")?.setAttribute("href", `mailto:${CONFIG.EMAIL}`);
-  const phoneText = document.getElementById("contact-phone-text");
-  if (phoneText) phoneText.textContent = CONFIG.PHONE;
 
   document.getElementById("copy-email-btn")?.addEventListener("click", () => {
     copyText(CONFIG.EMAIL, t("contact.copied"));
-  });
-  document.getElementById("copy-phone-btn")?.addEventListener("click", () => {
-    copyText(CONFIG.PHONE, t("contact.copied"));
   });
 }
 
@@ -135,11 +247,15 @@ async function bootstrap() {
     onSelectSkill: (skill) => projectsApi.filterBySkill(skill),
   });
 
+  initImpactMetrics(projects);
+  initTypingLabel();
+  initVisitorSelector();
   renderJourney();
   initScrollSpy();
-  initHeroCanvas();
+  initHeroCanvas(projects, stackApi.skillsList);
   initReveal();
   initGitHubStats();
+  initFirstVisitTip();
 
   const gestureApi = initGestureNav({
     onWaveContact: () => copyText(CONFIG.EMAIL, t("contact.waveGreeting")),

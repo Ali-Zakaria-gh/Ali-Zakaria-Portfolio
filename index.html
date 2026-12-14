@@ -54,7 +54,7 @@
   <header class="navbar" id="top">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="Ali Zakaria Home">
-        <span class="brand-mark" aria-hidden="true">A<span>Z</span></span>
+        <span class="brand-mark ltr-isolate" dir="ltr" aria-hidden="true">A<span>Z</span></span>
         <span>Ali Zakaria</span>
       </a>
 
@@ -75,7 +75,7 @@
 
         <button type="button" class="icon-btn" id="lang-toggle" aria-label="Switch language">AR</button>
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme">☀</button>
-        <button type="button" class="icon-btn" id="palette-trigger" aria-label="Open command palette">
+        <button type="button" class="icon-btn ltr-isolate" dir="ltr" id="palette-trigger" aria-label="Open command palette">
           <span>⌘K</span>
         </button>
         <button type="button" class="icon-btn hamburger" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
@@ -99,27 +99,94 @@
     <!-- Hero Section -->
     <section class="hero" aria-labelledby="hero-name">
       <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="container hero-content">
-        <span class="eyebrow" data-i18n="hero.eyebrow">DON'T READ MY PORTFOLIO. RUN IT.</span>
-        <h1 class="hero-name" id="hero-name" data-i18n="hero.name">Ali Zakaria</h1>
-        <p class="hero-title" data-i18n="hero.title">Computer Science Student &amp; Full-Stack Developer</p>
-        <p class="hero-tagline" data-i18n="hero.tagline">I build things that see, think, and explain themselves.</p>
-        <p class="hero-bio" data-i18n="hero.bio">Focused on full-stack web engineering, client-side AI, and interactive computer science tools across ASP.NET Core, Django, PHP, Java, and modern JavaScript.</p>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow" data-i18n="hero.eyebrow">DON'T READ MY PORTFOLIO. RUN IT.</span>
+          <h1 class="hero-name" id="hero-name" data-i18n="hero.name">Ali Zakaria</h1>
+          <p class="hero-title" data-i18n="hero.title">Computer Science Student &amp; Full-Stack Developer</p>
+          <p class="hero-tagline" data-i18n="hero.tagline">I build things that see, think, and explain themselves.</p>
+          <p class="hero-bio" data-i18n="hero.bio">Focused on full-stack web engineering, client-side AI, and interactive computer science tools across ASP.NET Core, Django, PHP, Java, and modern JavaScript.</p>
 
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">View Projects</a>
-          <a href="https://github.com/Ali-Zakaria-gh" target="_blank" rel="noopener noreferrer" class="btn" id="hero-github" data-i18n="hero.ctaGithub">GitHub</a>
-          <a href="#contact" class="btn" data-i18n="hero.ctaContact">Contact Me</a>
-          <a href="assets/cv/Ali-Zakaria-CV.pdf" download class="btn cv-emphasis" id="hero-cv" data-i18n="hero.ctaCv">Download CV</a>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">View Projects</a>
+            <a href="https://github.com/Ali-Zakaria-gh" target="_blank" rel="noopener noreferrer" class="btn" id="hero-github" data-i18n="hero.ctaGithub">GitHub</a>
+            <a href="#contact" class="btn" data-i18n="hero.ctaContact">Contact Me</a>
+            <a href="assets/cv/Ali-Zakaria-CV.pdf" download class="btn cv-emphasis" id="hero-cv" data-i18n="hero.ctaCv">Download CV</a>
+          </div>
+
+          <div class="gesture-cta-wrap">
+            <button type="button" class="btn btn-accent-outline gesture-desktop-only" id="gesture-start-btn">
+              <span class="hand-wave-icon" aria-hidden="true">✋</span>
+              <span data-i18n="hero.ctaGesture">Navigate with your hand</span>
+            </button>
+            <span class="gesture-note gesture-desktop-only" data-i18n="hero.gesturePrivacy">100% on-device camera processing. No video is ever uploaded.</span>
+            <span class="gesture-note gesture-mobile-only" data-i18n="hero.gestureMobileNote">Hand-gesture navigation is available on desktop browsers with a webcam.</span>
+          </div>
+
+          <!-- Who's Visiting Selector -->
+          <div class="visitor-bar" role="group" aria-label="Visitor role selector">
+            <span class="visitor-label" data-i18n="hero.visitorPrompt">I'm a →</span>
+            <button type="button" class="visitor-pill is-active" data-visitor="recruiter">👔 <span data-i18n="hero.visitorRecruiter">Recruiter</span></button>
+            <button type="button" class="visitor-pill" data-visitor="engineer">🧑‍💻 <span data-i18n="hero.visitorEngineer">Engineer</span></button>
+            <button type="button" class="visitor-pill" data-visitor="curious">👀 <span data-i18n="hero.visitorCurious">Just curious</span></button>
+          </div>
         </div>
 
-        <div class="gesture-cta-wrap">
-          <button type="button" class="btn btn-accent-outline gesture-desktop-only" id="gesture-start-btn">
-            <span aria-hidden="true">✋</span>
-            <span data-i18n="hero.ctaGesture">Navigate with your hand</span>
-          </button>
-          <span class="gesture-note gesture-desktop-only" data-i18n="hero.gesturePrivacy">100% on-device camera processing. No video is ever uploaded.</span>
-          <span class="gesture-note gesture-mobile-only" data-i18n="hero.gestureMobileNote">Hand-gesture navigation is available on desktop browsers with a webcam.</span>
+        <!-- AI Inference Frame (Profile Photo / Live Hand Camera) -->
+        <div class="hero-visual">
+          <div class="ai-frame" id="ai-hero-frame">
+            <picture class="ai-photo-layer">
+              <img src="assets/img/profile.jpg" alt="Ali Zakaria — Computer Science Student and Full-Stack Developer" width="453" height="586" fetchpriority="high" decoding="async">
+            </picture>
+            <video id="hero-gesture-video" autoplay playsinline muted hidden></video>
+            <canvas id="hero-gesture-overlay" class="ai-cam-overlay" width="400" height="500" hidden></canvas>
+            <button type="button" class="btn btn-sm btn-primary ai-cam-exit" id="hero-gesture-exit" hidden>✕ Exit</button>
+
+            <svg class="ai-svg-hud" viewBox="0 0 360 450" fill="none" aria-hidden="true">
+              <!-- Bounding box corner brackets -->
+              <path d="M18 48 V22 H44 M316 22 H342 V48 M18 402 V428 H44 M316 428 H342 V402" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.85"/>
+              <!-- Subtle landmark mesh -->
+              <g stroke="#22D3EE" stroke-opacity="0.28" stroke-width="1">
+                <line x1="150" y1="128" x2="210" y2="128"/>
+                <line x1="150" y1="128" x2="180" y2="156"/>
+                <line x1="210" y1="128" x2="180" y2="156"/>
+                <line x1="180" y1="156" x2="180" y2="195"/>
+              </g>
+              <circle class="ai-dot" cx="150" cy="128" r="3" fill="#22D3EE"/>
+              <circle class="ai-dot" cx="210" cy="128" r="3" fill="#22D3EE"/>
+              <circle class="ai-dot" cx="180" cy="156" r="3" fill="#22D3EE"/>
+              <circle class="ai-dot" cx="180" cy="195" r="2.5" fill="#22D3EE"/>
+            </svg>
+
+            <div class="ai-status-pill" dir="ltr">
+              <span class="ai-status-dot" aria-hidden="true"></span>
+              <span id="ai-frame-status">model: on-device</span>
+            </div>
+
+            <div class="ai-label-chip" dir="ltr" id="ai-typing-label">detected: Ali Zakaria · Full-Stack Developer · conf 0.998</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Metrics Strip -->
+    <section class="impact-strip" aria-label="Impact metrics">
+      <div class="container impact-grid" id="impact-grid">
+        <div>
+          <div class="impact-num" data-count-target="9" id="metric-projects">9</div>
+          <div class="impact-label" data-i18n="impact.projects">Projects Built</div>
+        </div>
+        <div>
+          <div class="impact-num" data-count-target="58" id="metric-tests">58</div>
+          <div class="impact-label" data-i18n="impact.tests">Automated Tests</div>
+        </div>
+        <div>
+          <div class="impact-num" data-count-target="2" id="metric-ai">2</div>
+          <div class="impact-label" data-i18n="impact.aiModels">In-Browser AI Models</div>
+        </div>
+        <div>
+          <div class="impact-num" data-count-target="5" id="metric-domains">5</div>
+          <div class="impact-label" data-i18n="impact.domains">Tech Domains</div>
         </div>
       </div>
     </section>
@@ -179,22 +246,25 @@
           <p class="section-subtitle" data-i18n="github.subtitle">Fetched live from the public GitHub API and cached locally for 6 hours.</p>
         </div>
         <div class="stats-grid" id="github-stats-grid">
-          <div class="stat-card reveal">
+          <div class="stat-card">
             <div class="stat-label" data-i18n="github.repos">Public Repositories</div>
             <div class="stat-value" id="stat-repos">—</div>
           </div>
-          <div class="stat-card reveal">
+          <div class="stat-card" id="stat-stars-card" hidden>
             <div class="stat-label" data-i18n="github.stars">Total Stars</div>
             <div class="stat-value" id="stat-stars">—</div>
           </div>
-          <div class="stat-card reveal">
+          <div class="stat-card">
             <div class="stat-label" data-i18n="github.topLang">Top Languages</div>
             <div class="stat-value-sm" id="stat-langs">—</div>
           </div>
-          <div class="stat-card reveal">
+          <div class="stat-card">
             <div class="stat-label" data-i18n="github.latestPush">Latest Pushed Repo</div>
             <div class="stat-value-sm" id="stat-latest">—</div>
           </div>
+        </div>
+        <div class="heatmap-card" id="github-heatmap-card">
+          <img id="github-heatmap-img" src="https://ghchart.rshah.org/22D3EE/Ali-Zakaria-gh" alt="Ali Zakaria GitHub contribution graph" width="800" height="128" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
@@ -230,12 +300,11 @@
             </div>
           </div>
 
-          <div class="contact-card reveal">
-            <h3 data-i18n="contact.phoneLabel">Phone / WhatsApp</h3>
-            <p class="mono" id="contact-phone-text">+966536115543</p>
+          <div class="contact-card">
+            <h3 data-i18n="contact.whatsappLabel">WhatsApp</h3>
+            <p data-i18n="contact.whatsappSub">Message directly on WhatsApp</p>
             <div class="card-actions">
-              <button type="button" class="btn btn-sm" id="copy-phone-btn" data-i18n="contact.copy">Copy</button>
-              <a href="https://wa.me/966536115543" target="_blank" rel="noopener noreferrer" class="btn btn-sm">WhatsApp ↗</a>
+              <a href="https://wa.me/966536115543" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" data-i18n="contact.whatsappBtn">Chat on WhatsApp ↗</a>
             </div>
           </div>
         </div>

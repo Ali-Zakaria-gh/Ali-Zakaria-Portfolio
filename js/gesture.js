@@ -6,9 +6,6 @@ const MODEL_URL =
 
 let landmarkerPromise = null;
 
-/**
- * Lazy-load MediaPipe HandLandmarker only when user opts in.
- */
 export async function loadHandLandmarker() {
   if (!landmarkerPromise) {
     landmarkerPromise = (async () => {
@@ -24,9 +21,6 @@ export async function loadHandLandmarker() {
   return landmarkerPromise;
 }
 
-/**
- * Lightweight landmark-geometry classifier for static hand signs (used by both gesture nav & CafeSign demo).
- */
 export function classifyStaticSign(lm) {
   const indexUp = lm[8].y < lm[6].y;
   const middleUp = lm[12].y < lm[10].y;
@@ -51,18 +45,28 @@ export function initGestureNav({ onWaveContact, showToast }) {
   const confirmBtn = document.getElementById("gesture-confirm-btn");
   const cancelBtn = document.getElementById("gesture-cancel-btn");
 
+  // Hero AI Inference Frame camera elements (primary on desktop)
+  const heroFrame = document.getElementById("ai-hero-frame");
+  const heroVideo = document.getElementById("hero-gesture-video");
+  const heroOverlay = document.getElementById("hero-gesture-overlay");
+  const heroExit = document.getElementById("hero-gesture-exit");
+  const heroStatus = document.getElementById("ai-frame-status");
+  const heroCtx = heroOverlay?.getContext("2d");
+
+  // Fallback compact PiP when scrolled past hero
   const pip = document.getElementById("gesture-pip");
   const pipDrag = document.getElementById("gesture-pip-drag");
   const exitBtn = document.getElementById("gesture-exit-btn");
   const statusEl = document.getElementById("gesture-status");
-  const video = document.getElementById("gesture-video");
-  const overlay = document.getElementById("gesture-overlay");
+  const pipVideo = document.getElementById("gesture-video");
+  const pipOverlay = document.getElementById("gesture-overlay");
+  const pipCtx = pipOverlay?.getContext("2d");
   const cursor = document.getElementById("gesture-cursor");
-  const ctx = overlay?.getContext("2d");
 
   let active = false;
   let stream = null;
   let rafId = null;
+  let heroInView = true;
   let smoothX = window.innerWidth / 2;
   let smoothY = window.innerHeight / 2;
   let lastPinchTime = 0;
@@ -70,6 +74,16 @@ export function initGestureNav({ onWaveContact, showToast }) {
   let fistStart = null;
   let waveHistory = [];
   let waveCooldown = 0;
+
+  if (heroFrame && "IntersectionObserver" in window) {
+    new IntersectionObserver(
+      (entries) => {
+        heroInView = entries[0]?.isIntersecting ?? true;
+        if (active && pip) pip.hidden = heroInView;
+      },
+      { threshold: 0.15 }
+    ).observe(heroFrame);
+  }
 
   function openConsent() {
     if (window.innerWidth <= 900) {
@@ -91,8 +105,13 @@ export function initGestureNav({ onWaveContact, showToast }) {
       stream.getTracks().forEach((tr) => tr.stop());
       stream = null;
     }
-    pip.hidden = true;
-    cursor.hidden = true;
+    heroFrame?.classList.remove("is-live-cam");
+    if (heroVideo) heroVideo.hidden = true;
+    if (heroOverlay) heroOverlay.hidden = true;
+    if (heroExit) heroExit.hidden = true;
+    if (heroStatus) heroStatus.textContent = "model: on-device";
+    if (pip) pip.hidden = true;
+    if (cursor) cursor.hidden = true;
     prevPalmY = null;
     fistStart = null;
   }
@@ -104,30 +123,45 @@ export function initGestureNav({ onWaveContact, showToast }) {
       return;
     }
 
-    pip.hidden = false;
-    statusEl.textContent = t("gesture.loading");
+    if (heroStatus) heroStatus.textContent = t("gesture.loading");
+    if (statusEl) statusEl.textContent = t("gesture.loading");
 
     try {
       const landmarker = await loadHandLandmarker();
       stream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240 } });
-      video.srcObject = stream;
-      await video.play();
+
+      if (heroVideo) {
+        heroVideo.srcObject = stream;
+        heroVideo.hidden = false;
+        await heroVideo.play();
+      }
+      if (pipVideo) {
+        pipVideo.srcObject = stream;
+        await pipVideo.play();
+      }
+
+      heroFrame?.classList.add("is-live-cam");
+      if (heroOverlay) heroOverlay.hidden = false;
+      if (heroExit) heroExit.hidden = false;
+      if (pip) pip.hidden = heroInView;
+      if (cursor) cursor.hidden = false;
       active = true;
-      cursor.hidden = false;
 
       let lastVideoTime = -1;
+      const sourceVideo = heroVideo || pipVideo;
       const tick = () => {
         if (!active) return;
-        if (video.currentTime !== lastVideoTime && video.readyState >= 2) {
-          lastVideoTime = video.currentTime;
-          const result = landmarker.detectForVideo(video, performance.now());
+        if (sourceVideo.currentTime !== lastVideoTime && sourceVideo.readyState >= 2) {
+          lastVideoTime = sourceVideo.currentTime;
+          const result = landmarker.detectForVideo(sourceVideo, performance.now());
           const lm = result?.landmarks?.[0];
-          drawOverlay(lm);
-          if (lm) {
-            statusEl.textContent = t("gesture.tracking");
-            handleLandmarks(lm);
-          } else {
-            statusEl.textContent = t("gesture.noHand");
+          drawOverlay(heroCtx, heroOverlay, lm);
+          drawOverlay(pipCtx, pipOverlay, lm);
+          const msg = lm ? t("gesture.tracking") : t("gesture.noHand");
+          if (heroStatus) heroStatus.textContent = msg;
+          if (statusEl) statusEl.textContent = msg;
+          if (lm) handleLandmarks(lm);
+          else {
             prevPalmY = null;
             fistStart = null;
           }
@@ -141,14 +175,14 @@ export function initGestureNav({ onWaveContact, showToast }) {
     }
   }
 
-  function drawOverlay(lm) {
-    if (!ctx || !overlay) return;
-    ctx.clearRect(0, 0, overlay.width, overlay.height);
+  function drawOverlay(ctx, canvas, lm) {
+    if (!ctx || !canvas) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (!lm) return;
     ctx.fillStyle = "#22D3EE";
     for (const p of lm) {
       ctx.beginPath();
-      ctx.arc(p.x * overlay.width, p.y * overlay.height, 3, 0, Math.PI * 2);
+      ctx.arc(p.x * canvas.width, p.y * canvas.height, 3.5, 0, Math.PI * 2);
       ctx.fill();
     }
   }
@@ -157,15 +191,13 @@ export function initGestureNav({ onWaveContact, showToast }) {
     const now = performance.now();
     const { sign } = classifyStaticSign(lm);
 
-    // Mirror X coordinate for natural screen control
     const rawX = (1 - lm[8].x) * window.innerWidth;
     const rawY = lm[8].y * window.innerHeight;
-    smoothX += (rawX - smoothX) * 0.28;
-    smoothY += (rawY - smoothY) * 0.28;
+    smoothX += (rawX - smoothX) * 0.26;
+    smoothY += (rawY - smoothY) * 0.26;
     cursor.style.left = `${smoothX}px`;
     cursor.style.top = `${smoothY}px`;
 
-    // Fist held 1s -> exit gesture mode
     if (sign === "fist") {
       if (!fistStart) fistStart = now;
       if (now - fistStart > 1000) {
@@ -176,7 +208,6 @@ export function initGestureNav({ onWaveContact, showToast }) {
     }
     fistStart = null;
 
-    // Pinch -> click under cursor
     if (sign === "pinch") {
       cursor.classList.add("is-pinching");
       if (now - lastPinchTime > 650) {
@@ -190,7 +221,6 @@ export function initGestureNav({ onWaveContact, showToast }) {
     }
     cursor.classList.remove("is-pinching");
 
-    // Open palm -> scroll & wave detection in Contact
     if (sign === "palm") {
       const palmY = lm[9].y;
       if (prevPalmY !== null) {
@@ -218,7 +248,6 @@ export function initGestureNav({ onWaveContact, showToast }) {
     }
   }
 
-  // Draggable PiP preview
   let dragging = false;
   let dragOffsetX = 0;
   let dragOffsetY = 0;
@@ -248,6 +277,7 @@ export function initGestureNav({ onWaveContact, showToast }) {
   cancelBtn?.addEventListener("click", closeConsent);
   confirmBtn?.addEventListener("click", startGesture);
   exitBtn?.addEventListener("click", stopGesture);
+  heroExit?.addEventListener("click", stopGesture);
 
   return { openConsent, stopGesture };
 }

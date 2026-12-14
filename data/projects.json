@@ -51,7 +51,8 @@
     ],
     "github": "https://github.com/Ali-Zakaria-gh/CafeSign-AI",
     "live": "https://cafesign-ai.10001mb.com/",
-    "interactive": "sign"
+    "interactive": "sign",
+    "metrics": { "aiModels": 2 }
   },
   {
     "slug": "hassawi-bulbul",
@@ -104,7 +105,8 @@
     ],
     "github": "https://github.com/Ali-Zakaria-gh/Hassawi-Bulbul-Food-Delivery",
     "live": "",
-    "interactive": null
+    "interactive": null,
+    "metrics": { "tests": 58 }
   },
   {
     "slug": "volunteer2030",
