@@ -76,18 +76,13 @@
       "eyebrow": "MILESTONES",
       "title": "Engineering Journey",
       "subtitle": "Key academic milestones and hands-on systems built along the way.",
+      "nowBadge": "Now",
       "items": [
         {
-          "period": "2026",
-          "title": "In-Browser AI & Full-Stack Accessibility",
-          "org": "King Faisal University (CCSIT)",
-          "desc": "Built CafeSign AI (MediaPipe + TensorFlow.js + PHP 8 MVC), Volunteer2030 (ASP.NET Core .NET 10), and Hassawi Bulbul (Django 5.2 with 58 automated tests)."
-        },
-        {
-          "period": "2025",
-          "title": "Systems, Security & Interactive Visualizers",
-          "org": "Core CS Coursework",
-          "desc": "Engineered Deadlock Visualizer Pro (Operating Systems), Playfair Cipher Visualizer (Computer Security), and ArenaBook multi-role web prototype."
+          "period": "2023",
+          "title": "Started B.Sc. in Computer Science",
+          "org": "King Faisal University",
+          "desc": "Built strong foundations in C++, data structures, algorithms, databases, and web technologies."
         },
         {
           "period": "2024",
@@ -96,10 +91,17 @@
           "desc": "Developed M.A.T.H. Kitchen in Java Swing with MySQL JDBC, mastering OOP architecture, relational schemas, and UI state management."
         },
         {
-          "period": "2023",
-          "title": "Started B.Sc. in Computer Science",
-          "org": "King Faisal University",
-          "desc": "Built strong foundations in C++, data structures, algorithms, databases, and web technologies."
+          "period": "2025",
+          "title": "Systems, Security & Interactive Visualizers",
+          "org": "Core CS Coursework",
+          "desc": "Engineered Deadlock Visualizer Pro (Operating Systems), Playfair Cipher Visualizer (Computer Security), and ArenaBook multi-role web prototype."
+        },
+        {
+          "period": "2026",
+          "current": true,
+          "title": "In-Browser AI & Full-Stack Accessibility",
+          "org": "King Faisal University (CCSIT)",
+          "desc": "Built CafeSign AI (MediaPipe + TensorFlow.js + PHP 8 MVC), Volunteer2030 (ASP.NET Core .NET 10), and Hassawi Bulbul (Django 5.2 with 58 automated tests)."
         }
       ]
     },
@@ -122,9 +124,12 @@
       "linkedinLabel": "LinkedIn",
       "linkedinSub": "Connect professionally",
       "emailLabel": "Email",
+      "emailSub": "Best for opportunities & inquiries",
       "whatsappLabel": "WhatsApp",
-      "whatsappSub": "Message directly on WhatsApp",
-      "whatsappBtn": "Chat on WhatsApp ↗",
+      "whatsappSub": "Direct instant messaging",
+      "whatsappValue": "Private WhatsApp Link",
+      "openBtn": "Open ↗",
+      "whatsappBtn": "Chat ↗",
       "copy": "Copy",
       "copied": "Copied ✓",
       "waveGreeting": "Hey! Let's talk — email copied ✓"
@@ -238,18 +243,13 @@
       "eyebrow": "محطات رئيسية",
       "title": "المسيرة التقنية",
       "subtitle": "أبرز المحطات الأكاديمية والأنظمة العملية التي طوّرتها.",
+      "nowBadge": "الآن",
       "items": [
         {
-          "period": "2026",
-          "title": "الذكاء الاصطناعي في المتصفح والأنظمة المتكاملة",
-          "org": "جامعة الملك فيصل (كلية علوم الحاسب)",
-          "desc": "تطوير CafeSign AI (MediaPipe + TensorFlow.js + PHP 8)، ومنصة Volunteer2030 بـ ASP.NET Core (.NET 10)، ومنصة Hassawi Bulbul بـ Django 5.2 مع 58 اختباراً آلياً."
-        },
-        {
-          "period": "2025",
-          "title": "أنظمة التشغيل، الأمن السيبراني، والمحاكيات التفاعلية",
-          "org": "مقررات علوم الحاسب الأساسية",
-          "desc": "بناء Deadlock Visualizer Pro (أنظمة التشغيل)، وPlayfair Cipher Visualizer (أمن المعلومات)، ونموذج ArenaBook التفاعلي."
+          "period": "2023",
+          "title": "بداية بكالوريوس علوم الحاسب",
+          "org": "جامعة الملك فيصل",
+          "desc": "بناء أساس متين في لغة C++ وهياكل البيانات والخوارزميات وقواعد البيانات وتقنيات الويب."
         },
         {
           "period": "2024",
@@ -258,10 +258,17 @@
           "desc": "تطوير نظام مطعم M.A.T.H. Kitchen بلغة Java Swing مع MySQL JDBC وتطبيق مبادئ OOP وقواعد البيانات العلائقية."
         },
         {
-          "period": "2023",
-          "title": "بداية بكالوريوس علوم الحاسب",
-          "org": "جامعة الملك فيصل",
-          "desc": "بناء أساس متين في لغة C++ وهياكل البيانات والخوارزميات وقواعد البيانات وتقنيات الويب."
+          "period": "2025",
+          "title": "أنظمة التشغيل، الأمن السيبراني، والمحاكيات التفاعلية",
+          "org": "مقررات علوم الحاسب الأساسية",
+          "desc": "بناء Deadlock Visualizer Pro (أنظمة التشغيل)، وPlayfair Cipher Visualizer (أمن المعلومات)، ونموذج ArenaBook التفاعلي."
+        },
+        {
+          "period": "2026",
+          "current": true,
+          "title": "الذكاء الاصطناعي في المتصفح والأنظمة المتكاملة",
+          "org": "جامعة الملك فيصل (كلية علوم الحاسب)",
+          "desc": "تطوير CafeSign AI (MediaPipe + TensorFlow.js + PHP 8)، ومنصة Volunteer2030 بـ ASP.NET Core (.NET 10)، ومنصة Hassawi Bulbul بـ Django 5.2 مع 58 اختباراً آلياً."
         }
       ]
     },
@@ -284,10 +291,13 @@
       "linkedinLabel": "LinkedIn",
       "linkedinSub": "تواصل مهنياً",
       "emailLabel": "البريد الإلكتروني",
+      "emailSub": "للفرص الوظيفية والتعاون",
       "whatsappLabel": "واتساب",
-      "whatsappSub": "تواصل معي مباشرة عبر واتساب",
-      "whatsappBtn": "محادثة واتساب ↗",
-      "copy": "Copy",
+      "whatsappSub": "تواصل فوري مباشر",
+      "whatsappValue": "رابط واتساب مباشر",
+      "openBtn": "فتح ↗",
+      "whatsappBtn": "محادثة ↗",
+      "copy": "نسخ",
       "copied": "تم النسخ ✓",
       "waveGreeting": "أهلاً بك! تم نسخ البريد الإلكتروني ✓"
     },

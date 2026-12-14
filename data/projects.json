@@ -42,6 +42,7 @@
     },
     "tech": ["PHP", "JavaScript", "MySQL", "TensorFlow.js", "MediaPipe", "HTML", "CSS"],
     "cover": "assets/img/projects/cafesign-ai/cover.jpg",
+    "preview": "assets/img/projects/cafesign-ai/preview.mp4",
     "gallery": [
       "assets/img/projects/cafesign-ai/cover.jpg",
       "assets/img/projects/cafesign-ai/sign-order.jpg",
@@ -151,6 +152,7 @@
     },
     "tech": ["ASP.NET Core", "SQL Server", "Bootstrap", "HTML", "CSS", "JavaScript"],
     "cover": "assets/img/projects/volunteer2030/cover.jpg",
+    "preview": "assets/img/projects/volunteer2030/preview.mp4",
     "gallery": [
       "assets/img/projects/volunteer2030/cover.jpg",
       "assets/img/projects/volunteer2030/opportunities.jpg",
@@ -341,6 +343,7 @@
     },
     "tech": ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
     "cover": "assets/img/projects/nursync/cover.jpg",
+    "preview": "assets/img/projects/nursync/preview.mp4",
     "gallery": ["assets/img/projects/nursync/cover.jpg"],
     "github": "https://github.com/Ali-Zakaria-gh/NurSync-Platform",
     "live": "https://nursync-demo.rf.gd/",
@@ -384,6 +387,7 @@
     },
     "tech": ["JavaScript", "HTML", "CSS"],
     "cover": "assets/img/projects/arenabook/cover.png",
+    "preview": "assets/img/projects/arenabook/preview.mp4",
     "gallery": [
       "assets/img/projects/arenabook/cover.png",
       "assets/img/projects/arenabook/owner-analytics.png",
@@ -432,6 +436,7 @@
     },
     "tech": ["HTML", "CSS", "JavaScript"],
     "cover": "assets/img/projects/juthour/cover.png",
+    "preview": "assets/img/projects/juthour/preview.mp4",
     "gallery": [
       "assets/img/projects/juthour/cover.png",
       "assets/img/projects/juthour/map.png",

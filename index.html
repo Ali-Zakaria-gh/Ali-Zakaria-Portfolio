@@ -47,11 +47,11 @@
     }
   </script>
 </head>
-<body>
+<body id="top">
   <a href="#main" class="skip-link">Skip to content</a>
 
   <!-- Sticky Navbar -->
-  <header class="navbar" id="top">
+  <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="Ali Zakaria Home">
         <span class="brand-mark ltr-isolate" dir="ltr" aria-hidden="true">A<span>Z</span></span>
@@ -130,6 +130,26 @@
             <button type="button" class="visitor-pill" data-visitor="engineer">🧑‍💻 <span data-i18n="hero.visitorEngineer">Engineer</span></button>
             <button type="button" class="visitor-pill" data-visitor="curious">👀 <span data-i18n="hero.visitorCurious">Just curious</span></button>
           </div>
+
+          <!-- Compact Impact Metrics inside Hero (never cut at the fold) -->
+          <div class="hero-impact-row" id="impact-grid" aria-label="Impact metrics">
+            <div class="hero-impact-item">
+              <span class="impact-num" data-count-target="9" id="metric-projects">9</span>
+              <span class="impact-label" data-i18n="impact.projects">Projects Built</span>
+            </div>
+            <div class="hero-impact-item">
+              <span class="impact-num" data-count-target="58" id="metric-tests">58</span>
+              <span class="impact-label" data-i18n="impact.tests">Automated Tests</span>
+            </div>
+            <div class="hero-impact-item">
+              <span class="impact-num" data-count-target="2" id="metric-ai">2</span>
+              <span class="impact-label" data-i18n="impact.aiModels">In-Browser AI Models</span>
+            </div>
+            <div class="hero-impact-item">
+              <span class="impact-num" data-count-target="5" id="metric-domains">5</span>
+              <span class="impact-label" data-i18n="impact.domains">Tech Domains</span>
+            </div>
+          </div>
         </div>
 
         <!-- AI Inference Frame (Profile Photo / Live Hand Camera) -->
@@ -144,49 +164,27 @@
 
             <svg class="ai-svg-hud" viewBox="0 0 360 450" fill="none" aria-hidden="true">
               <!-- Bounding box corner brackets -->
-              <path d="M18 48 V22 H44 M316 22 H342 V48 M18 402 V428 H44 M316 428 H342 V402" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.85"/>
-              <!-- Subtle landmark mesh -->
-              <g stroke="#22D3EE" stroke-opacity="0.28" stroke-width="1">
-                <line x1="150" y1="128" x2="210" y2="128"/>
-                <line x1="150" y1="128" x2="180" y2="156"/>
-                <line x1="210" y1="128" x2="180" y2="156"/>
-                <line x1="180" y1="156" x2="180" y2="195"/>
+              <path d="M18 48 V22 H44 M316 22 H342 V48 M18 402 V428 H44 M316 428 H342 V402" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.78"/>
+              <!-- Subtle edge/shoulder landmarks only (off face) -->
+              <g stroke="#22D3EE" stroke-opacity="0.18" stroke-width="1">
+                <line x1="88" y1="248" x2="54" y2="285"/>
+                <line x1="272" y1="248" x2="306" y2="285"/>
               </g>
-              <circle class="ai-dot" cx="150" cy="128" r="3" fill="#22D3EE"/>
-              <circle class="ai-dot" cx="210" cy="128" r="3" fill="#22D3EE"/>
-              <circle class="ai-dot" cx="180" cy="156" r="3" fill="#22D3EE"/>
-              <circle class="ai-dot" cx="180" cy="195" r="2.5" fill="#22D3EE"/>
+              <circle class="ai-dot" cx="88" cy="248" r="2.5" fill="#22D3EE" fill-opacity="0.5"/>
+              <circle class="ai-dot" cx="272" cy="248" r="2.5" fill="#22D3EE" fill-opacity="0.5"/>
+              <circle class="ai-dot" cx="312" cy="76" r="2" fill="#22D3EE" fill-opacity="0.4"/>
             </svg>
 
-            <div class="ai-status-pill" dir="ltr">
+            <div class="ai-status-pill" id="ai-status-pill" dir="ltr" hidden>
               <span class="ai-status-dot" aria-hidden="true"></span>
               <span id="ai-frame-status">model: on-device</span>
             </div>
 
-            <div class="ai-label-chip" dir="ltr" id="ai-typing-label">detected: Ali Zakaria · Full-Stack Developer · conf 0.998</div>
+            <div class="ai-label-chip" dir="ltr">
+              <div id="ai-typing-label">detected: Ali Zakaria · conf 0.998</div>
+              <div class="ai-label-sub">Full-Stack Developer</div>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Impact Metrics Strip -->
-    <section class="impact-strip" aria-label="Impact metrics">
-      <div class="container impact-grid" id="impact-grid">
-        <div>
-          <div class="impact-num" data-count-target="9" id="metric-projects">9</div>
-          <div class="impact-label" data-i18n="impact.projects">Projects Built</div>
-        </div>
-        <div>
-          <div class="impact-num" data-count-target="58" id="metric-tests">58</div>
-          <div class="impact-label" data-i18n="impact.tests">Automated Tests</div>
-        </div>
-        <div>
-          <div class="impact-num" data-count-target="2" id="metric-ai">2</div>
-          <div class="impact-label" data-i18n="impact.aiModels">In-Browser AI Models</div>
-        </div>
-        <div>
-          <div class="impact-num" data-count-target="5" id="metric-domains">5</div>
-          <div class="impact-label" data-i18n="impact.domains">Tech Domains</div>
         </div>
       </div>
     </section>
@@ -263,9 +261,6 @@
             <div class="stat-value-sm" id="stat-latest">—</div>
           </div>
         </div>
-        <div class="heatmap-card" id="github-heatmap-card">
-          <img id="github-heatmap-img" src="https://ghchart.rshah.org/22D3EE/Ali-Zakaria-gh" alt="Ali Zakaria GitHub contribution graph" width="800" height="128" loading="lazy" decoding="async">
-        </div>
       </div>
     </section>
 
@@ -279,34 +274,42 @@
         </div>
 
         <div class="contact-grid">
-          <a href="https://github.com/Ali-Zakaria-gh" target="_blank" rel="noopener noreferrer" class="contact-card reveal" id="contact-github">
+          <a href="https://github.com/Ali-Zakaria-gh" target="_blank" rel="noopener noreferrer" class="contact-card" id="contact-github">
             <h3 data-i18n="contact.githubLabel">GitHub</h3>
             <p data-i18n="contact.githubSub">Explore repositories &amp; source code</p>
-            <span class="mono">github.com/Ali-Zakaria-gh</span>
+            <span class="contact-value mono" title="https://github.com/Ali-Zakaria-gh">github.com/Ali-Zakaria-gh</span>
+            <div class="card-actions">
+              <span class="btn btn-sm btn-primary" data-i18n="contact.openBtn">Open ↗</span>
+            </div>
           </a>
 
-          <a href="https://www.linkedin.com/in/ali-zakaria-al-ghadeer113/" target="_blank" rel="noopener noreferrer" class="contact-card reveal" id="contact-linkedin">
+          <a href="https://www.linkedin.com/in/ali-zakaria-al-ghadeer113/" target="_blank" rel="noopener noreferrer" class="contact-card" id="contact-linkedin">
             <h3 data-i18n="contact.linkedinLabel">LinkedIn</h3>
             <p data-i18n="contact.linkedinSub">Connect professionally</p>
-            <span class="mono">in/ali-zakaria-al-ghadeer113</span>
+            <span class="contact-value mono" title="https://www.linkedin.com/in/ali-zakaria-al-ghadeer113/">in/ali-zakaria-al-ghadeer113</span>
+            <div class="card-actions">
+              <span class="btn btn-sm btn-primary" data-i18n="contact.openBtn">Open ↗</span>
+            </div>
           </a>
 
-          <div class="contact-card reveal">
+          <div class="contact-card contact-card-link" id="contact-email-card">
             <h3 data-i18n="contact.emailLabel">Email</h3>
-            <p class="mono" id="contact-email-text">ali.z.ghadeer8@gmail.com</p>
+            <p data-i18n="contact.emailSub">Best for opportunities &amp; inquiries</p>
+            <span class="contact-value mono" id="contact-email-text" title="ali.z.ghadeer8@gmail.com">ali.z.ghadeer8@gmail.com</span>
             <div class="card-actions">
               <button type="button" class="btn btn-sm btn-primary" id="copy-email-btn" data-i18n="contact.copy">Copy</button>
-              <a href="mailto:ali.z.ghadeer8@gmail.com" class="btn btn-sm" id="mailto-link">Email ↗</a>
+              <a href="mailto:ali.z.ghadeer8@gmail.com" class="btn btn-sm" id="mailto-link" data-i18n="contact.openBtn">Open ↗</a>
             </div>
           </div>
 
-          <div class="contact-card">
+          <a href="https://wa.me/966536115543" target="_blank" rel="noopener noreferrer" class="contact-card">
             <h3 data-i18n="contact.whatsappLabel">WhatsApp</h3>
-            <p data-i18n="contact.whatsappSub">Message directly on WhatsApp</p>
+            <p data-i18n="contact.whatsappSub">Direct instant messaging</p>
+            <span class="contact-value" data-i18n="contact.whatsappValue" title="WhatsApp">Private WhatsApp Link</span>
             <div class="card-actions">
-              <a href="https://wa.me/966536115543" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" data-i18n="contact.whatsappBtn">Chat on WhatsApp ↗</a>
+              <span class="btn btn-sm btn-primary" data-i18n="contact.whatsappBtn">Chat ↗</span>
             </div>
-          </div>
+          </a>
         </div>
       </div>
     </section>
@@ -316,7 +319,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <p>© <span id="footer-year">2026</span> Ali Zakaria · <span data-i18n="footer.built">Built from scratch with Vanilla JS. No frameworks.</span></p>
-      <a href="#top" class="btn btn-sm btn-ghost" data-i18n="footer.backToTop">Back to top</a>
+      <button type="button" class="btn btn-sm btn-ghost" id="back-to-top-btn" data-i18n="footer.backToTop">Back to top</button>
     </div>
   </footer>
 

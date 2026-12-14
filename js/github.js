@@ -10,15 +10,6 @@ export async function initGitHubStats() {
   const starsEl = document.getElementById("stat-stars");
   const langsEl = document.getElementById("stat-langs");
   const latestEl = document.getElementById("stat-latest");
-  const heatmapCard = document.getElementById("github-heatmap-card");
-  const heatmapImg = document.getElementById("github-heatmap-img");
-
-  if (heatmapImg) {
-    heatmapImg.src = `https://ghchart.rshah.org/22D3EE/${CONFIG.GITHUB_USERNAME}`;
-    heatmapImg.addEventListener("error", () => {
-      if (heatmapCard) heatmapCard.hidden = true;
-    });
-  }
 
   const render = (data) => {
     if (reposEl) reposEl.textContent = String(data.publicRepos ?? "9+");

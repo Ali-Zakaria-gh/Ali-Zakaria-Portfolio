@@ -93,17 +93,17 @@ export function initProjects(projects, { showToast, onClearSkill }) {
           ? `<span class="badge-interactive">⚡ ${t("projects.interactiveBadge")}</span>`
           : "";
         const liveBtn = p.live
-          ? `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">${t("projects.live")} ↗</a>`
+          ? `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-primary">${t("projects.live")} ↗</a>`
           : "";
         const tryBtn = p.interactive
-          ? `<button type="button" class="btn btn-sm btn-accent-outline" data-try-demo="${p.slug}">⚡ ${t("projects.tryIt")}</button>`
+          ? `<button type="button" class="btn btn-xs btn-accent-outline" data-try-demo="${p.slug}">⚡ ${t("projects.tryIt")}</button>`
           : "";
         const archLine = p.architecture?.length
           ? `<div class="card-arch-line engineer-only">${p.architecture.join(" → ")}</div>`
           : "";
 
         return `
-          <article class="project-card" data-slug="${p.slug}" data-tech="${p.tech.join(",")}">
+          <article class="project-card" data-slug="${p.slug}" data-tech="${p.tech.join(",")}"${p.preview ? ` data-preview="${p.preview}"` : ""}>
             <div class="card-media" data-open-modal="${p.slug}" tabindex="0" role="button" aria-label="${p.title} case study">
               <img src="${p.cover}" alt="${p.title} preview" width="640" height="360" loading="lazy" decoding="async">
               ${interactiveBadge}
@@ -119,8 +119,8 @@ export function initProjects(projects, { showToast, onClearSkill }) {
               <div class="card-actions">
                 ${tryBtn}
                 ${liveBtn}
-                <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">${t("projects.github")}</a>
-                <button type="button" class="btn btn-sm btn-ghost" data-open-modal="${p.slug}">${t("projects.details")}</button>
+                <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="btn btn-xs">${t("projects.github")}</a>
+                <button type="button" class="btn btn-xs btn-ghost" data-open-modal="${p.slug}">${t("projects.details")}</button>
               </div>
             </div>
           </article>
@@ -160,6 +160,64 @@ export function initProjects(projects, { showToast, onClearSkill }) {
         }
       });
     });
+
+    bindVideoPreviews();
+  }
+
+  function bindVideoPreviews() {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const previewCards = Array.from(grid.querySelectorAll(".project-card[data-preview]"));
+    if (!previewCards.length) return;
+
+    const startPreview = (card) => {
+      const media = card.querySelector(".card-media");
+      const img = media?.querySelector("img");
+      if (!media || !img) return;
+      let vid = media.querySelector("video");
+      if (!vid) {
+        vid = document.createElement("video");
+        vid.src = card.dataset.preview;
+        vid.muted = true;
+        vid.loop = true;
+        vid.playsInline = true;
+        vid.preload = "metadata";
+        vid.style.position = "absolute";
+        vid.style.inset = "0";
+        media.insertBefore(vid, media.querySelector(".badge-interactive"));
+      }
+      vid.hidden = false;
+      vid.play().catch(() => {});
+    };
+
+    const stopPreview = (card) => {
+      const vid = card.querySelector(".card-media video");
+      if (vid) {
+        vid.pause();
+        vid.hidden = true;
+      }
+    };
+
+    // Desktop hover
+    previewCards.forEach((card) => {
+      card.addEventListener("mouseenter", () => startPreview(card));
+      card.addEventListener("mouseleave", () => stopPreview(card));
+    });
+
+    // Mobile centered-in-viewport autoplay
+    if (window.innerWidth <= 900 && "IntersectionObserver" in window) {
+      const mobIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) startPreview(entry.target);
+            else stopPreview(entry.target);
+          });
+        },
+        { rootMargin: "-25% 0px -25% 0px", threshold: 0.45 }
+      );
+      previewCards.forEach((c) => mobIo.observe(c));
+    }
   }
 
   function openModalBySlug(slug, updateHash = true) {

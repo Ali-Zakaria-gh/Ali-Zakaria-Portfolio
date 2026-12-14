@@ -41,6 +41,12 @@
   font-size: 0.82rem;
 }
 
+.btn-xs {
+  padding: 6px 9px;
+  font-size: 0.76rem;
+  gap: 5px;
+}
+
 .btn-accent-outline {
   border-color: var(--accent);
   color: var(--accent);
@@ -73,9 +79,9 @@
 .chip-interactive[data-tooltip]::after {
   content: attr(data-tooltip);
   position: absolute;
-  inset-block-end: calc(100% + 8px);
+  inset-block-start: calc(100% + 9px);
   inset-inline-start: 50%;
-  transform: translateX(-50%) translateY(4px);
+  transform: translateX(-50%) translateY(-4px);
   padding: 5px 10px;
   border-radius: 8px;
   background: var(--elevated);
@@ -88,13 +94,32 @@
   pointer-events: none;
   box-shadow: var(--shadow);
   transition: opacity 160ms var(--ease), transform 160ms var(--ease);
-  z-index: 50;
+  z-index: 200;
+}
+
+.chip-interactive[data-tooltip]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(100% + 3px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-bottom-color: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms var(--ease);
+  z-index: 201;
 }
 
 .chip-interactive[data-tooltip]:hover::after,
 .chip-interactive[data-tooltip]:focus-visible::after {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+.chip-interactive[data-tooltip]:hover::before,
+.chip-interactive[data-tooltip]:focus-visible::before {
+  opacity: 1;
 }
 
 .chip-interactive {
@@ -246,10 +271,12 @@
 
 .card-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
   margin-block-start: auto;
-  padding-block-start: 6px;
+  padding-block-start: 8px;
+  overflow-x: auto;
 }
 
 /* Embedded Mini Demo */

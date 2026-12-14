@@ -50,6 +50,7 @@ export function initGestureNav({ onWaveContact, showToast }) {
   const heroVideo = document.getElementById("hero-gesture-video");
   const heroOverlay = document.getElementById("hero-gesture-overlay");
   const heroExit = document.getElementById("hero-gesture-exit");
+  const heroStatusPill = document.getElementById("ai-status-pill");
   const heroStatus = document.getElementById("ai-frame-status");
   const heroCtx = heroOverlay?.getContext("2d");
 
@@ -109,6 +110,7 @@ export function initGestureNav({ onWaveContact, showToast }) {
     if (heroVideo) heroVideo.hidden = true;
     if (heroOverlay) heroOverlay.hidden = true;
     if (heroExit) heroExit.hidden = true;
+    if (heroStatusPill) heroStatusPill.hidden = true;
     if (heroStatus) heroStatus.textContent = "model: on-device";
     if (pip) pip.hidden = true;
     if (cursor) cursor.hidden = true;
@@ -123,6 +125,7 @@ export function initGestureNav({ onWaveContact, showToast }) {
       return;
     }
 
+    if (heroStatusPill) heroStatusPill.hidden = false;
     if (heroStatus) heroStatus.textContent = t("gesture.loading");
     if (statusEl) statusEl.textContent = t("gesture.loading");
 

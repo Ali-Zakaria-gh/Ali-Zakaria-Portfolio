@@ -248,6 +248,10 @@
   backdrop-filter: blur(8px);
 }
 
+.ai-status-pill[hidden] {
+  display: none;
+}
+
 .ai-status-dot {
   width: 7px;
   height: 7px;
@@ -261,19 +265,23 @@
   inset-block-end: 14px;
   inset-inline: 14px;
   z-index: 3;
-  padding: 8px 11px;
+  padding: 8px 12px;
   border-radius: 10px;
-  background: rgba(11, 13, 18, 0.84);
-  border: 1px solid rgba(34, 211, 238, 0.4);
+  background: rgba(11, 13, 18, 0.86);
+  border: 1px solid rgba(34, 211, 238, 0.42);
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
+  line-height: 1.45;
   direction: ltr;
   unicode-bidi: isolate;
   backdrop-filter: blur(8px);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+.ai-label-sub {
+  color: #E8EAF0;
+  font-size: 0.7rem;
+  opacity: 0.88;
 }
 
 .ai-cam-exit {
@@ -281,6 +289,10 @@
   inset-block-start: 12px;
   inset-inline-end: 12px;
   z-index: 4;
+}
+
+.ai-cam-exit[hidden] {
+  display: none;
 }
 
 /* Who's Visiting Selector */
@@ -334,49 +346,33 @@
   20%, 40% { transform: rotate(-10deg); }
 }
 
-/* Impact Metrics Strip */
-.impact-strip {
-  padding-block: 26px;
-  border-block: 1px solid var(--border);
-  background: var(--surface);
+/* Compact Impact Metrics inside Hero */
+.hero-impact-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-block-start: 22px;
+  padding-block-start: 18px;
+  border-top: 1px solid var(--border);
 }
 
-.impact-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  text-align: center;
+.hero-impact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .impact-num {
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
   font-weight: 700;
   color: var(--accent);
   line-height: 1.1;
 }
 
 .impact-label {
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   color: var(--muted);
-  margin-block-start: 4px;
-}
-
-/* GitHub Heatmap */
-.heatmap-card {
-  margin-block-start: 18px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 18px;
-  overflow-x: auto;
-}
-
-.heatmap-card img {
-  width: 100%;
-  min-width: 620px;
-  height: auto;
-  border-radius: 8px;
 }
 
 .hero-name {
@@ -433,6 +429,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 18px;
+  align-items: start;
 }
 
 .stack-card {
@@ -506,12 +503,22 @@
   gap: 22px;
 }
 
-/* Journey Timeline */
+/* Journey Timeline (chronological path) */
 .timeline {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
+  padding-block-start: 22px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 7px;
+  inset-inline: 16px;
+  height: 2px;
+  background: var(--border-strong);
 }
 
 .timeline-item {
@@ -520,11 +527,48 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 20px;
-  border-top: 3px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-item.is-current {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-dim);
 }
 
 .timeline-dot {
-  display: none;
+  position: absolute;
+  inset-block-start: -22px;
+  inset-inline-start: 20px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--muted);
+  border: 2px solid var(--bg);
+}
+
+.timeline-item.is-current .timeline-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-dim);
+}
+
+.timeline-period-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 6px;
+}
+
+.timeline-now-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid var(--accent);
 }
 
 .timeline-period {
@@ -543,7 +587,7 @@
 /* GitHub Stats */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 16px;
 }
 
@@ -579,6 +623,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 16px;
+  align-items: stretch;
 }
 
 .contact-card {
@@ -588,7 +633,9 @@
   padding: 22px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+  height: 100%;
+  cursor: pointer;
   transition: border-color 200ms, transform 200ms;
 }
 
@@ -603,8 +650,17 @@
 
 .contact-card p {
   color: var(--muted);
-  font-size: 0.88rem;
-  word-break: break-word;
+  font-size: 0.86rem;
+}
+
+.contact-value {
+  font-size: 0.82rem;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  display: block;
 }
 
 /* Footer */
@@ -634,8 +690,16 @@
   .ai-frame {
     width: min(100%, 250px);
   }
-  .impact-grid {
+  .hero-impact-row {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .timeline {
+    grid-template-columns: 1fr;
+    padding-block-start: 0;
+  }
+  .timeline::before,
+  .timeline-dot {
+    display: none;
   }
   .nav-links,
   .mode-switch,

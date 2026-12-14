@@ -33,13 +33,18 @@ function renderJourney() {
   const container = document.getElementById("journey-timeline");
   if (!container) return;
   const items = t("journey.items");
+  const nowLabel = t("journey.nowBadge");
   if (!Array.isArray(items)) return;
 
   container.innerHTML = items
     .map(
       (item) => `
-      <article class="timeline-item">
-        <div class="timeline-period">${item.period}</div>
+      <article class="timeline-item${item.current ? " is-current" : ""}">
+        <span class="timeline-dot" aria-hidden="true"></span>
+        <div class="timeline-period-row">
+          <div class="timeline-period">${item.period}</div>
+          ${item.current ? `<span class="timeline-now-badge">${nowLabel}</span>` : ""}
+        </div>
         <h3>${item.title}</h3>
         <div class="timeline-org">${item.org}</div>
         <p class="card-summary">${item.desc}</p>
@@ -128,7 +133,7 @@ function initTypingLabel() {
   const el = document.getElementById("ai-typing-label");
   if (!el) return;
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fullText = "detected: Ali Zakaria · Full-Stack Developer · conf 0.998";
+  const fullText = "detected: Ali Zakaria · conf 0.998";
   if (prefersReduced) {
     el.textContent = fullText;
     return;
@@ -221,8 +226,18 @@ function bindConfigLinks() {
   if (emailText) emailText.textContent = CONFIG.EMAIL;
   document.getElementById("mailto-link")?.setAttribute("href", `mailto:${CONFIG.EMAIL}`);
 
-  document.getElementById("copy-email-btn")?.addEventListener("click", () => {
+  document.getElementById("copy-email-btn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
     copyText(CONFIG.EMAIL, t("contact.copied"));
+  });
+
+  document.getElementById("contact-email-card")?.addEventListener("click", (e) => {
+    if (e.target.closest("button") || e.target.closest("a")) return;
+    window.location.href = `mailto:${CONFIG.EMAIL}`;
+  });
+
+  document.getElementById("back-to-top-btn")?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }
 
