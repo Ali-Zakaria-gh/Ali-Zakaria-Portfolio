@@ -1,5 +1,7 @@
 # Ali Zakaria — Interactive Software Engineering Portfolio
 
+**Live Portfolio:** [https://ali-zakaria-gh.github.io/Ali-Zakaria-Portfolio/](https://ali-zakaria-gh.github.io/Ali-Zakaria-Portfolio/)
+
 > **"Don't read my portfolio. Run it."**
 
 A zero-dependency personal portfolio built with **pure HTML5, CSS3, and Vanilla JavaScript (ES Modules)** — engineered to deploy directly to **GitHub Pages** at `https://ali-zakaria-gh.github.io/`.
