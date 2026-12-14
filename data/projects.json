@@ -338,10 +338,10 @@
       "code": "$stmt = $pdo->prepare('SELECT * FROM training_sessions WHERE hospital_id = ?');\n$stmt->execute([$hospitalId]);"
     },
     "tech": ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
-    "cover": "assets/img/projects/nursync/cover.svg",
-    "gallery": ["assets/img/projects/nursync/cover.svg"],
+    "cover": "assets/img/projects/nursync/cover.jpg",
+    "gallery": ["assets/img/projects/nursync/cover.jpg"],
     "github": "https://github.com/Ali-Zakaria-gh/NurSync-Platform",
-    "live": "",
+    "live": "https://nursync-demo.rf.gd/",
     "interactive": null
   },
   {
