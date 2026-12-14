@@ -112,45 +112,59 @@
   {
     "slug": "volunteer2030",
     "title": "Volunteer2030",
-    "category": ["Full-Stack"],
+    "category": ["Full-Stack", "AI & Web"],
     "featured": true,
+    "badge": "AI Agent",
     "summary": {
-      "en": "ASP.NET Core MVC (.NET 10) volunteering management platform inspired by Saudi Vision 2030 with CV uploads, approval workflow, and Identity.",
-      "ar": "منصة إدارة فرص تطوعية مبنية بـ ASP.NET Core MVC (.NET 10) مستوحاة من رؤية 2030 مع رفع السير الذاتية ولوحة موافقات."
+      "en": "ASP.NET Core MVC (.NET 10) volunteering platform with a Gemini-powered AI agent that recommends the best-fit opportunity and registers you in it, plus automated email notifications.",
+      "ar": "منصة تطوع مبنية بـ ASP.NET Core MVC (.NET 10) فيها وكيل ذكاء اصطناعي مدعوم بـ Gemini يقترح لك الفرصة الأنسب ويسجلك فيها، مع نظام إشعارات بالبريد الإلكتروني."
     },
     "problem": {
-      "en": "Student clubs and volunteers need a centralized portal to publish opportunities, filter by club, submit CVs, and track application approvals.",
-      "ar": "تحتاج الأندية الطلابية والمتطوعون لمنصة موحدة لنشر الفرص والبحث والفلترة ورفع السير الذاتية ومتابعة حالة الطلبات."
+      "en": "Student clubs and volunteers need a centralized portal to publish opportunities, discover best-fit roles without manual searching, submit CVs, and track application approvals.",
+      "ar": "تحتاج الأندية الطلابية والمتطوعون لمنصة موحدة لنشر الفرص واكتشاف الأنسب منها بدون بحث يدوي، مع رفع السير الذاتية ومتابعة الموافقات."
     },
     "solution": {
-      "en": "Implemented a clean ASP.NET Core MVC (.NET 10) web app backed by Entity Framework Core + SQL Server, ASP.NET Core Identity, and feature-flagged optional AI/email integrations.",
-      "ar": "تطوير تطبيق ASP.NET Core MVC (.NET 10) مع Entity Framework Core وSQL Server ونظام هوية Identity ولوحة تحكم إحصائية."
+      "en": "Implemented an ASP.NET Core MVC (.NET 10) web app backed by Entity Framework Core + SQL Server, ASP.NET Core Identity, an integrated Gemini AI Agent (Tamouh) via Semantic Kernel, and automated SMTP email notifications.",
+      "ar": "تطوير تطبيق ASP.NET Core MVC (.NET 10) مع Entity Framework Core وSQL Server ونظام Identity ووكيل ذكاء اصطناعي (طموح) مدعوم بـ Gemini وإشعارات بريدية تلقائية."
     },
     "role": {
-      "en": "MVC controllers, EF Core migrations, PDF upload/download pipeline, admin dashboard, and secure public release hardening.",
-      "ar": "بناء المتحكمات، وهجرات EF Core، ونظام رفع وتحميل السير الذاتية، ولوحة التحكم، وتأمين النسخة العامة."
+      "en": "MVC controllers, EF Core migrations, Gemini AI Agent plugin (Tamouh), automated SMTP email workflow, PDF CV uploads, and admin approval dashboard.",
+      "ar": "بناء المتحكمات وهجرات EF Core، وتطوير وكيل الذكاء الاصطناعي بـ Gemini، ونظام الإشعارات البريدية، ورفع السير الذاتية ولوحة الموافقات."
     },
     "challenges": [
       {
-        "en": "Handling secure PDF CV uploads with unique filenames and physical file downloads.",
-        "ar": "معالجة رفع ملفات الـ CV بأسماء فريدة وتوفير تحميل آمن من لوحة الإدارة."
+        "en": "Used Gemini (via Microsoft Semantic Kernel auto function calling) as an agent with direct access to the opportunities database so it can both recommend and act (register) instead of only chatting.",
+        "ar": "استخدام Gemini (عبر Semantic Kernel) كوكيل ذكي متصل بقاعدة بيانات الفرص ليتمكن من التوصية والتنفيذ الفعلي (التسجيل) وليس الدردشة فقط."
       },
       {
-        "en": "Decoupling optional AI & SMTP services behind feature flags for safe open-source publishing.",
-        "ar": "فصل خدمات الذكاء الاصطناعي والبريد خلف مفاتيح تفعيل لضمان أمان النشر العام."
+        "en": "Decoupling Gemini API and SMTP email services behind feature flags for safe open-source publishing without exposing credentials.",
+        "ar": "فصل خدمات Gemini API والبريد خلف مفاتيح تفعيل لضمان أمان النشر العام بدون كشف أي بيانات اعتماد."
       }
     ],
     "features": [
-      { "en": "Opportunities CRUD with live search & club filtering", "ar": "إدارة كاملة للفرص مع البحث والفلترة حسب النادي" },
-      { "en": "PDF CV upload, download & admin approval workflow", "ar": "رفع وتحميل السيرة الذاتية PDF وسير عمل الموافقات" },
-      { "en": "ASP.NET Core Identity authentication & statistics dashboard", "ar": "مصادقة ASP.NET Core Identity ولوحة إحصائيات مباشرة" }
+      {
+        "en": "AI Agent (Gemini): understands the user's interests and skills, picks the most suitable opportunity, and registers them on request",
+        "ar": "وكيل ذكاء اصطناعي (Gemini): يفهم اهتمامات ومهارات المستخدم، ويقترح الفرصة الأنسب، ويسجله فيها عند الطلب"
+      },
+      {
+        "en": "Automated email notifications for registration, approval, and status updates",
+        "ar": "إشعارات بريد إلكتروني تلقائية عند التسجيل والموافقة وتحديثات الحالة"
+      },
+      {
+        "en": "Approval workflow for club admins",
+        "ar": "سير عمل موافقات مخصص لمشرفي الأندية"
+      },
+      {
+        "en": "CV uploads and ASP.NET Identity authentication",
+        "ar": "رفع السير الذاتية (PDF) ونظام مصادقة ASP.NET Identity"
+      }
     ],
-    "architecture": ["Razor Views + Bootstrap", "ASP.NET Core MVC (.NET 10)", "ASP.NET Identity", "EF Core ORM", "SQL Server"],
+    "architecture": ["User / Chat UI", "AI Agent (Gemini API)", "ASP.NET Core MVC", "SQL Server", "Email Service (SMTP)"],
     "codeSnippet": {
       "language": "csharp",
-      "code": "var opportunities = _context.Opportunities\n    .Where(o => string.IsNullOrEmpty(club) || o.ClubName == club)\n    .ToListAsync();"
+      "code": "var executionSettings = new GeminiPromptExecutionSettings {\n    ToolCallBehavior = GeminiToolCallBehavior.AutoInvokeKernelFunctions\n};\nvar reply = await chatService.GetChatMessageContentAsync(history, executionSettings, kernel);"
     },
-    "tech": ["ASP.NET Core", "SQL Server", "Bootstrap", "HTML", "CSS", "JavaScript"],
+    "tech": ["Gemini API", "ASP.NET Core", "SQL Server", "Email (SMTP)", "Bootstrap", "HTML", "CSS"],
     "cover": "assets/img/projects/volunteer2030/cover.jpg",
     "preview": "assets/img/projects/volunteer2030/preview.mp4",
     "gallery": [
@@ -160,7 +174,8 @@
     ],
     "github": "https://github.com/Ali-Zakaria-gh/Volunteer2030-ASP.NET",
     "live": "",
-    "interactive": null
+    "interactive": null,
+    "metrics": { "aiProject": 1 }
   },
   {
     "slug": "deadlock-visualizer-pro",

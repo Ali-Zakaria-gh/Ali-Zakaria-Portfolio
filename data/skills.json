@@ -12,8 +12,8 @@
     },
     {
       "id": "data-ai",
-      "label": { "en": "Databases & In-Browser AI", "ar": "قواعد البيانات والذكاء الاصطناعي" },
-      "skills": ["SQL Server", "MySQL", "TensorFlow.js", "MediaPipe"]
+      "label": { "en": "Databases & AI", "ar": "قواعد البيانات والذكاء الاصطناعي" },
+      "skills": ["SQL Server", "MySQL", "TensorFlow.js", "MediaPipe", "Gemini API"]
     }
   ]
 }

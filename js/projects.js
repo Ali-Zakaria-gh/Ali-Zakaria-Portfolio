@@ -95,6 +95,8 @@ export function initProjects(projects, { showToast, onClearSkill }) {
         const chips = p.tech.slice(0, 5).map((s) => `<span class="chip">${s}</span>`).join("");
         const interactiveBadge = p.interactive
           ? `<span class="badge-interactive">⚡ ${t("projects.interactiveBadge")}</span>`
+          : p.badge
+          ? `<span class="badge-interactive">🤖 ${p.badge}</span>`
           : "";
         const hasTry = Boolean(p.interactive);
         const hasLive = Boolean(p.live);

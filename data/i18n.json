@@ -35,7 +35,7 @@
     "impact": {
       "projects": "Projects Built",
       "tests": "Automated Tests",
-      "aiModels": "In-Browser AI Models",
+      "aiModels": "AI-Powered Projects",
       "domains": "Tech Domains"
     },
     "stack": {
@@ -202,7 +202,7 @@
     "impact": {
       "projects": "مشاريع منجزة",
       "tests": "اختباراً آلياً",
-      "aiModels": "نماذج AI بالمتصفح",
+      "aiModels": "مشاريع ذكاء اصطناعي",
       "domains": "مجالات تقنية"
     },
     "stack": {

@@ -89,7 +89,7 @@ function initScrollSpy() {
 function initImpactMetrics(projects) {
   const totalProjects = projects.length;
   const totalTests = projects.reduce((sum, p) => sum + (p.metrics?.tests || 0), 0);
-  const totalAi = projects.reduce((sum, p) => sum + (p.metrics?.aiModels || 0), 0);
+  const totalAi = projects.filter((p) => p.metrics?.aiModels || p.metrics?.aiProject).length;
   const totalDomains = new Set(projects.flatMap((p) => p.category)).size + 1; // +1 for Security/OS depth
 
   const setTarget = (id, val) => {
