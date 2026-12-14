@@ -520,6 +520,7 @@ html:not([data-theme="light"]) .ai-frame.is-live-cam::after {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 22px;
+  align-items: start;
 }
 
 /* Journey Timeline (chronological path) */
