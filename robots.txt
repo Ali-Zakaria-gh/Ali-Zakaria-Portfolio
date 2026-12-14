@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ali-zakaria-gh.github.io/sitemap.xml

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" data-mode="recruiter">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ali Zakaria — Computer Science Student &amp; Full-Stack Developer</title>
+  <meta name="description" content="Don't read my portfolio. Run it. Interactive software engineering portfolio featuring in-browser AI hand-gesture navigation, live CS visualizers, and full-stack web systems.">
+  <meta name="theme-color" content="#0B0D12">
+  <link rel="canonical" href="https://ali-zakaria-gh.github.io/Ali-Zakaria-Portfolio/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ali Zakaria — Don't read my portfolio. Run it.">
+  <meta property="og:description" content="Interactive Computer Science &amp; Full-Stack Developer portfolio with live Playfair &amp; Deadlock demos, Command Palette, and MediaPipe hand-gesture navigation.">
+  <meta property="og:url" content="https://ali-zakaria-gh.github.io/Ali-Zakaria-Portfolio/">
+  <meta property="og:image" content="https://ali-zakaria-gh.github.io/Ali-Zakaria-Portfolio/assets/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ali Zakaria — Computer Science &amp; Full-Stack Developer">
+  <meta name="twitter:description" content="Interactive portfolio with in-browser AI hand gestures and live CS visualizers.">
+  <meta name="twitter:image" content="https://ali-zakaria-gh.github.io/Ali-Zakaria-Portfolio/assets/og-image.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ali Zakaria",
+      "jobTitle": "Computer Science Student & Full-Stack Developer",
+      "url": "https://ali-zakaria-gh.github.io/Ali-Zakaria-Portfolio/",
+      "email": "mailto:ali.z.ghadeer8@gmail.com",
+      "sameAs": [
+        "https://github.com/Ali-Zakaria-gh",
+        "https://www.linkedin.com/in/ali-zakaria-al-ghadeer113/"
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Ali Zakaria Home">
+        <span class="brand-mark" aria-hidden="true">A<span>Z</span></span>
+        <span>Ali Zakaria</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#stack" class="nav-link" data-i18n="nav.stack">Stack</a></li>
+          <li><a href="#journey" class="nav-link" data-i18n="nav.journey">Journey</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="mode-switch" role="group" aria-label="Reading mode">
+          <button type="button" class="mode-btn is-active" data-mode-btn="recruiter" data-i18n="nav.recruiter">Recruiter</button>
+          <button type="button" class="mode-btn" data-mode-btn="engineer" data-i18n="nav.engineer">Engineer</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="lang-toggle" aria-label="Switch language">AR</button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme">☀</button>
+        <button type="button" class="icon-btn" id="palette-trigger" aria-label="Open command palette">
+          <span>⌘K</span>
+        </button>
+        <button type="button" class="icon-btn hamburger" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a>
+    <a href="#stack" class="nav-link" data-i18n="nav.stack">Stack</a>
+    <a href="#journey" class="nav-link" data-i18n="nav.journey">Journey</a>
+    <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+    <div class="mode-switch" role="group" aria-label="Mobile reading mode">
+      <button type="button" class="mode-btn is-active" data-mode-btn="recruiter" data-i18n="nav.recruiter">Recruiter</button>
+      <button type="button" class="mode-btn" data-mode-btn="engineer" data-i18n="nav.engineer">Engineer</button>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-name">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-content">
+        <span class="eyebrow" data-i18n="hero.eyebrow">DON'T READ MY PORTFOLIO. RUN IT.</span>
+        <h1 class="hero-name" id="hero-name" data-i18n="hero.name">Ali Zakaria</h1>
+        <p class="hero-title" data-i18n="hero.title">Computer Science Student &amp; Full-Stack Developer</p>
+        <p class="hero-tagline" data-i18n="hero.tagline">I build things that see, think, and explain themselves.</p>
+        <p class="hero-bio" data-i18n="hero.bio">Focused on full-stack web engineering, client-side AI, and interactive computer science tools across ASP.NET Core, Django, PHP, Java, and modern JavaScript.</p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">View Projects</a>
+          <a href="https://github.com/Ali-Zakaria-gh" target="_blank" rel="noopener noreferrer" class="btn" id="hero-github" data-i18n="hero.ctaGithub">GitHub</a>
+          <a href="#contact" class="btn" data-i18n="hero.ctaContact">Contact Me</a>
+          <a href="assets/cv/Ali-Zakaria-CV.pdf" download class="btn cv-emphasis" id="hero-cv" data-i18n="hero.ctaCv">Download CV</a>
+        </div>
+
+        <div class="gesture-cta-wrap">
+          <button type="button" class="btn btn-accent-outline gesture-desktop-only" id="gesture-start-btn">
+            <span aria-hidden="true">✋</span>
+            <span data-i18n="hero.ctaGesture">Navigate with your hand</span>
+          </button>
+          <span class="gesture-note gesture-desktop-only" data-i18n="hero.gesturePrivacy">100% on-device camera processing. No video is ever uploaded.</span>
+          <span class="gesture-note gesture-mobile-only" data-i18n="hero.gestureMobileNote">Hand-gesture navigation is available on desktop browsers with a webcam.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="stack.eyebrow">VERIFIED BY CODE</span>
+          <h2 class="section-title" id="stack-title" data-i18n="stack.title">Tech Stack</h2>
+          <p class="section-subtitle" data-i18n="stack.subtitle">Hover any skill to highlight matching projects. Click to filter the showcase.</p>
+        </div>
+        <div class="stack-grid" id="stack-grid"></div>
+      </div>
+    </section>
+
+    <!-- Projects Showcase -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="projects.eyebrow">INTERACTIVE SHOWCASE</span>
+          <h2 class="section-title" id="projects-title" data-i18n="projects.title">Featured Projects</h2>
+          <p class="section-subtitle" data-i18n="projects.subtitle">Every project is backed by real code. Cards marked Interactive run live inside this page.</p>
+        </div>
+
+        <div class="projects-toolbar reveal">
+          <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter projects by category"></div>
+          <div class="active-skill-banner" id="active-skill-banner" hidden>
+            <span data-i18n="projects.showingFiltered">Filtered by skill:</span>
+            <strong class="mono" id="active-skill-name"></strong>
+            <button type="button" class="btn btn-sm btn-ghost" id="clear-skill-btn" data-i18n="stack.clearFilter">Clear skill filter</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Journey Timeline -->
+    <section class="section" id="journey" aria-labelledby="journey-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="journey.eyebrow">MILESTONES</span>
+          <h2 class="section-title" id="journey-title" data-i18n="journey.title">Engineering Journey</h2>
+          <p class="section-subtitle" data-i18n="journey.subtitle">Key academic milestones and hands-on systems built along the way.</p>
+        </div>
+        <div class="timeline" id="journey-timeline"></div>
+      </div>
+    </section>
+
+    <!-- GitHub Live Stats -->
+    <section class="section" id="github-stats" aria-labelledby="github-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="github.eyebrow">LIVE TELEMETRY</span>
+          <h2 class="section-title" id="github-title" data-i18n="github.title">GitHub Activity</h2>
+          <p class="section-subtitle" data-i18n="github.subtitle">Fetched live from the public GitHub API and cached locally for 6 hours.</p>
+        </div>
+        <div class="stats-grid" id="github-stats-grid">
+          <div class="stat-card reveal">
+            <div class="stat-label" data-i18n="github.repos">Public Repositories</div>
+            <div class="stat-value" id="stat-repos">—</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-label" data-i18n="github.stars">Total Stars</div>
+            <div class="stat-value" id="stat-stars">—</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-label" data-i18n="github.topLang">Top Languages</div>
+            <div class="stat-value-sm" id="stat-langs">—</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-label" data-i18n="github.latestPush">Latest Pushed Repo</div>
+            <div class="stat-value-sm" id="stat-latest">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="contact.eyebrow">LET'S BUILD SOMETHING</span>
+          <h2 class="section-title" id="contact-title" data-i18n="contact.title">Get in Touch</h2>
+          <p class="section-subtitle" data-i18n="contact.subtitle">Open to software engineering internships, co-op training, and full-stack collaborations.</p>
+        </div>
+
+        <div class="contact-grid">
+          <a href="https://github.com/Ali-Zakaria-gh" target="_blank" rel="noopener noreferrer" class="contact-card reveal" id="contact-github">
+            <h3 data-i18n="contact.githubLabel">GitHub</h3>
+            <p data-i18n="contact.githubSub">Explore repositories &amp; source code</p>
+            <span class="mono">github.com/Ali-Zakaria-gh</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/ali-zakaria-al-ghadeer113/" target="_blank" rel="noopener noreferrer" class="contact-card reveal" id="contact-linkedin">
+            <h3 data-i18n="contact.linkedinLabel">LinkedIn</h3>
+            <p data-i18n="contact.linkedinSub">Connect professionally</p>
+            <span class="mono">in/ali-zakaria-al-ghadeer113</span>
+          </a>
+
+          <div class="contact-card reveal">
+            <h3 data-i18n="contact.emailLabel">Email</h3>
+            <p class="mono" id="contact-email-text">ali.z.ghadeer8@gmail.com</p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-sm btn-primary" id="copy-email-btn" data-i18n="contact.copy">Copy</button>
+              <a href="mailto:ali.z.ghadeer8@gmail.com" class="btn btn-sm" id="mailto-link">Email ↗</a>
+            </div>
+          </div>
+
+          <div class="contact-card reveal">
+            <h3 data-i18n="contact.phoneLabel">Phone / WhatsApp</h3>
+            <p class="mono" id="contact-phone-text">+966536115543</p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-sm" id="copy-phone-btn" data-i18n="contact.copy">Copy</button>
+              <a href="https://wa.me/966536115543" target="_blank" rel="noopener noreferrer" class="btn btn-sm">WhatsApp ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="footer-year">2026</span> Ali Zakaria · <span data-i18n="footer.built">Built from scratch with Vanilla JS. No frameworks.</span></p>
+      <a href="#top" class="btn btn-sm btn-ghost" data-i18n="footer.backToTop">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div class="modal-dialog" tabindex="-1">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-project-title"></h2>
+          <div class="card-tech" id="modal-project-tech"></div>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-project-body"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" hidden role="dialog" aria-modal="true" aria-label="Image lightbox">
+    <div>
+      <img src="" alt="" class="lightbox-img" id="lightbox-img">
+      <div class="lightbox-controls">
+        <button type="button" class="btn btn-sm" id="lightbox-prev" aria-label="Previous image">←</button>
+        <span class="mono" id="lightbox-counter">1 / 1</span>
+        <button type="button" class="btn btn-sm" id="lightbox-next" aria-label="Next image">→</button>
+        <button type="button" class="btn btn-sm" id="lightbox-close" aria-label="Close lightbox">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette -->
+  <div class="modal-backdrop" id="palette-modal" hidden role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette-box">
+      <div class="palette-input-wrap">
+        <span class="mono" aria-hidden="true">⌘</span>
+        <input type="text" class="palette-input" id="palette-input" autocomplete="off" aria-label="Search commands and projects">
+        <span class="mono" aria-hidden="true">ESC</span>
+      </div>
+      <div class="palette-results" id="palette-results" role="listbox"></div>
+    </div>
+  </div>
+
+  <!-- Gesture Consent Modal -->
+  <div class="modal-backdrop" id="gesture-consent-modal" hidden role="dialog" aria-modal="true" aria-labelledby="gesture-consent-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="gesture-consent-title" data-i18n="gesture.consentTitle">Enable Hand-Gesture Navigation</h2>
+        <button type="button" class="modal-close" id="gesture-consent-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-section">
+        <p data-i18n="gesture.consentBody">Your camera is processed locally on your device using MediaPipe. No video frames are ever recorded or uploaded.</p>
+      </div>
+      <div class="modal-section">
+        <ul class="modal-list">
+          <li data-i18n="gesture.guidePoint">Index finger → Move cursor</li>
+          <li data-i18n="gesture.guidePinch">Thumb + Index pinch → Click</li>
+          <li data-i18n="gesture.guidePalm">Open palm up/down → Scroll</li>
+          <li data-i18n="gesture.guideWave">Wave in Contact → Copy email</li>
+          <li data-i18n="gesture.guideFist">Hold fist 1s → Exit mode</li>
+        </ul>
+      </div>
+      <div class="card-actions">
+        <button type="button" class="btn btn-primary" id="gesture-confirm-btn" data-i18n="gesture.start">Start Camera</button>
+        <button type="button" class="btn" id="gesture-cancel-btn" data-i18n="gesture.cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gesture PiP Preview & Virtual Cursor -->
+  <div class="gesture-pip" id="gesture-pip" hidden>
+    <div class="gesture-pip-header" id="gesture-pip-drag">
+      <span id="gesture-status">Loading model…</span>
+      <button type="button" class="btn btn-sm btn-ghost" id="gesture-exit-btn" data-i18n="gesture.exit">Exit</button>
+    </div>
+    <div class="gesture-pip-stage">
+      <video id="gesture-video" autoplay playsinline muted></video>
+      <canvas id="gesture-overlay" width="320" height="240"></canvas>
+    </div>
+  </div>
+  <div class="gesture-cursor" id="gesture-cursor" hidden aria-hidden="true"></div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

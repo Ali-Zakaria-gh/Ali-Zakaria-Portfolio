@@ -1,0 +1,442 @@
+[
+  {
+    "slug": "cafesign-ai",
+    "title": "CafeSign AI",
+    "category": ["AI & Web", "Full-Stack"],
+    "featured": true,
+    "summary": {
+      "en": "In-browser AI cafe ordering platform enabling Deaf & Hard-of-Hearing customers to order via American Sign Language (ASL).",
+      "ar": "منصة طلب كافيه ذكية تعمل بالذكاء الاصطناعي داخل المتصفح لتمكين الصم وضعاف السمع من الطلب بلغة الإشارة الأمريكية."
+    },
+    "problem": {
+      "en": "Ordering customized specialty coffee in busy cafes creates communication barriers for Deaf and Hard-of-Hearing customers, while server-side video AI raises privacy and latency issues.",
+      "ar": "طلب القهوة المختصة بتخصيصاتها في الكافيهات المزدحمة يشكل عائقاً تواصلياً للصم وضعاف السمع، كما أن إرسال الفيديو للسيرفر يثير مخاوف الخصوصية والبطء."
+    },
+    "solution": {
+      "en": "Engineered a dual-model client-side AI pipeline (MediaPipe Hands + TensorFlow.js MLP & Bi-LSTM) paired with a zero-dependency PHP 8 MVC backend covering Customer, Cashier, Dark KDS, and Admin screens.",
+      "ar": "تطوير نظام ذكاء اصطناعي ثنائي داخل المتصفح (MediaPipe Hands + TensorFlow.js) مرتبط بباك إند PHP 8 MVC متكامل يغطي شاشات العميل والكاشير والمطبخ والإدارة."
+    },
+    "role": {
+      "en": "Full-stack architecture, dual TensorFlow.js inference integration, Hybrid Sign-to-Menu rule engine, and role-based operations UI.",
+      "ar": "تصميم المعمارية المتكاملة، ودمج نماذج TensorFlow.js، ومحرك قواعد التحويل من الإشارة للمنيو، وواجهات التشغيل متعددة الأدوار."
+    },
+    "challenges": [
+      {
+        "en": "Separating static letter holds (A–Z) from dynamic word signs in real time without lag.",
+        "ar": "الفصل اللحظي بين الإشارات الثابتة للأحرف والحركات الديناميكية للكلمات بدون تأخير."
+      },
+      {
+        "en": "Ensuring 100% camera privacy by keeping all MediaPipe & TF.js inference strictly client-side.",
+        "ar": "ضمان خصوصية الكاميرا بنسبة 100% بإبقاء كافة عمليات الاستدلال داخل جهاز المستخدم فقط."
+      }
+    ],
+    "features": [
+      { "en": "Dual TF.js models: 26 static ASL letters + 34 dynamic cafe words", "ar": "نموذجان في المتصفح: 26 حرفاً ثابتاً + 34 كلمة ديناميكية للكافيه" },
+      { "en": "Live Kitchen Display System (Dark KDS) & Cashier Terminal", "ar": "شاشة مطبخ داكنة (KDS) ومنصة كاشير متزامنة" },
+      { "en": "25-item specialty menu with interactive Visual ASL Sign Guide", "ar": "قائمة من 25 صنفاً مع دليل إشارات مرئي تفاعلي" }
+    ],
+    "architecture": ["Browser Webcam", "MediaPipe Hands", "Dual TensorFlow.js", "Hybrid Rule Engine", "PHP 8 MVC + MySQL"],
+    "codeSnippet": {
+      "language": "js",
+      "code": "const mode = velocity < STATIC_THRESHOLD ? 'alphabet' : 'word';\nconst prediction = await models[mode].predict(normalizedLandmarks);"
+    },
+    "tech": ["PHP", "JavaScript", "MySQL", "TensorFlow.js", "MediaPipe", "HTML", "CSS"],
+    "cover": "assets/img/projects/cafesign-ai/cover.jpg",
+    "gallery": [
+      "assets/img/projects/cafesign-ai/cover.jpg",
+      "assets/img/projects/cafesign-ai/sign-order.jpg",
+      "assets/img/projects/cafesign-ai/menu.jpg",
+      "assets/img/projects/cafesign-ai/kitchen-kds.jpg",
+      "assets/img/projects/cafesign-ai/admin-overview.jpg"
+    ],
+    "github": "https://github.com/Ali-Zakaria-gh/CafeSign-AI",
+    "live": "https://cafesign-ai.10001mb.com/",
+    "interactive": "sign"
+  },
+  {
+    "slug": "hassawi-bulbul",
+    "title": "Hassawi Bulbul Food Delivery",
+    "category": ["Full-Stack"],
+    "featured": true,
+    "summary": {
+      "en": "Role-based food delivery platform built with Django 5.2 featuring 4 user roles, PIN-verified deliveries, audit trail, and 58 automated tests.",
+      "ar": "منصة توصيل طعام متعددة الأدوار مبنية بـ Django 5.2 تضم 4 أدوار، وتأكيد التسليم برمز PIN، وسجل تدقيق، و58 اختباراً آلياً."
+    },
+    "problem": {
+      "en": "Food delivery workflows require strict state transitions across customers, restaurants, drivers, and admins without race conditions or unauthorized status changes.",
+      "ar": "تتطلب عمليات توصيل الطعام انتقالات حالة صارمة بين العملاء والمطاعم والسائقين والإدارة دون تضارب أو تعديلات غير مصرح بها."
+    },
+    "solution": {
+      "en": "Built a modular 6-app Django 5.2 architecture with server-enforced order state machine, simulated test payments, single-driver offer locking, and Playwright + axe-core verification.",
+      "ar": "بناء معمارية Django 5.2 مقسمة إلى 6 تطبيقات مع آلة حالات طلبات محمية على السيرفر، ودفع تجريبي، وتأكيد تسليم بـ PIN، واختبارات شاملة."
+    },
+    "role": {
+      "en": "End-to-end Django backend, order state machine, access control decorators, and automated test suite.",
+      "ar": "تطوير الباك إند بـ Django، وآلة حالات الطلبات، وصلاحيات الوصول، وحزمة الاختبارات الآلية."
+    },
+    "challenges": [
+      {
+        "en": "Preventing concurrent drivers from claiming the same delivery offer using atomic database checks.",
+        "ar": "منع استلام أكثر من سائق لنفس الطلب باستخدام فحوصات ذرية في قاعدة البيانات."
+      },
+      {
+        "en": "Validating accessibility and responsive layouts across both mobile and desktop viewports.",
+        "ar": "التحقق من سهولة الوصول وتجاوب الواجهات عبر الجوال وسطح المكتب."
+      }
+    ],
+    "features": [
+      { "en": "4 dedicated role portals: Customer, Restaurant, Driver, Admin", "ar": "4 بوابات متخصصة: عميل، مطعم، سائق، وإدارة" },
+      { "en": "One-time 4-digit delivery PIN verification & exception reporting", "ar": "تأكيد التسليم برمز PIN من 4 أرقام وإبلاغ عن الاستثناءات" },
+      { "en": "58 automated Django tests + Playwright browser flow checks", "ar": "58 اختبار Django آلي مع اختبارات متصفح عبر Playwright" }
+    ],
+    "architecture": ["Django 5.2 Views", "Role Decorators", "Order State Machine", "Audit Trail", "SQLite / ORM"],
+    "codeSnippet": {
+      "language": "python",
+      "code": "@role_required('driver')\ndef confirm_delivery(request, order_id):\n    verify_pin_and_transition(order_id, request.POST['pin'])"
+    },
+    "tech": ["Django", "HTML", "CSS", "JavaScript"],
+    "cover": "assets/img/projects/hassawi-bulbul/cover.png",
+    "gallery": [
+      "assets/img/projects/hassawi-bulbul/cover.png",
+      "assets/img/projects/hassawi-bulbul/menu.png",
+      "assets/img/projects/hassawi-bulbul/restaurant-dashboard.png",
+      "assets/img/projects/hassawi-bulbul/admin-overview.png"
+    ],
+    "github": "https://github.com/Ali-Zakaria-gh/Hassawi-Bulbul-Food-Delivery",
+    "live": "",
+    "interactive": null
+  },
+  {
+    "slug": "volunteer2030",
+    "title": "Volunteer2030",
+    "category": ["Full-Stack"],
+    "featured": true,
+    "summary": {
+      "en": "ASP.NET Core MVC (.NET 10) volunteering management platform inspired by Saudi Vision 2030 with CV uploads, approval workflow, and Identity.",
+      "ar": "منصة إدارة فرص تطوعية مبنية بـ ASP.NET Core MVC (.NET 10) مستوحاة من رؤية 2030 مع رفع السير الذاتية ولوحة موافقات."
+    },
+    "problem": {
+      "en": "Student clubs and volunteers need a centralized portal to publish opportunities, filter by club, submit CVs, and track application approvals.",
+      "ar": "تحتاج الأندية الطلابية والمتطوعون لمنصة موحدة لنشر الفرص والبحث والفلترة ورفع السير الذاتية ومتابعة حالة الطلبات."
+    },
+    "solution": {
+      "en": "Implemented a clean ASP.NET Core MVC (.NET 10) web app backed by Entity Framework Core + SQL Server, ASP.NET Core Identity, and feature-flagged optional AI/email integrations.",
+      "ar": "تطوير تطبيق ASP.NET Core MVC (.NET 10) مع Entity Framework Core وSQL Server ونظام هوية Identity ولوحة تحكم إحصائية."
+    },
+    "role": {
+      "en": "MVC controllers, EF Core migrations, PDF upload/download pipeline, admin dashboard, and secure public release hardening.",
+      "ar": "بناء المتحكمات، وهجرات EF Core، ونظام رفع وتحميل السير الذاتية، ولوحة التحكم، وتأمين النسخة العامة."
+    },
+    "challenges": [
+      {
+        "en": "Handling secure PDF CV uploads with unique filenames and physical file downloads.",
+        "ar": "معالجة رفع ملفات الـ CV بأسماء فريدة وتوفير تحميل آمن من لوحة الإدارة."
+      },
+      {
+        "en": "Decoupling optional AI & SMTP services behind feature flags for safe open-source publishing.",
+        "ar": "فصل خدمات الذكاء الاصطناعي والبريد خلف مفاتيح تفعيل لضمان أمان النشر العام."
+      }
+    ],
+    "features": [
+      { "en": "Opportunities CRUD with live search & club filtering", "ar": "إدارة كاملة للفرص مع البحث والفلترة حسب النادي" },
+      { "en": "PDF CV upload, download & admin approval workflow", "ar": "رفع وتحميل السيرة الذاتية PDF وسير عمل الموافقات" },
+      { "en": "ASP.NET Core Identity authentication & statistics dashboard", "ar": "مصادقة ASP.NET Core Identity ولوحة إحصائيات مباشرة" }
+    ],
+    "architecture": ["Razor Views + Bootstrap", "ASP.NET Core MVC (.NET 10)", "ASP.NET Identity", "EF Core ORM", "SQL Server"],
+    "codeSnippet": {
+      "language": "csharp",
+      "code": "var opportunities = _context.Opportunities\n    .Where(o => string.IsNullOrEmpty(club) || o.ClubName == club)\n    .ToListAsync();"
+    },
+    "tech": ["ASP.NET Core", "SQL Server", "Bootstrap", "HTML", "CSS", "JavaScript"],
+    "cover": "assets/img/projects/volunteer2030/cover.jpg",
+    "gallery": [
+      "assets/img/projects/volunteer2030/cover.jpg",
+      "assets/img/projects/volunteer2030/opportunities.jpg",
+      "assets/img/projects/volunteer2030/contact.jpg"
+    ],
+    "github": "https://github.com/Ali-Zakaria-gh/Volunteer2030-ASP.NET",
+    "live": "",
+    "interactive": null
+  },
+  {
+    "slug": "deadlock-visualizer-pro",
+    "title": "Deadlock Visualizer Pro",
+    "category": ["CS Visualizers"],
+    "featured": true,
+    "summary": {
+      "en": "Interactive Operating Systems Deadlock Visualizer with live SVG Resource Allocation Graph, cycle detection, Banker's Algorithm, and recovery.",
+      "ar": "محاكي تفاعلي لحالات الاختناق (Deadlock) في أنظمة التشغيل مع رسم SVG حي وخوارزمية Banker's واكتشاف الدورات والتعافي."
+    },
+    "problem": {
+      "en": "Circular wait, unsafe states, and Banker's Algorithm safety sequences are abstract concepts that are hard to grasp from static textbook diagrams.",
+      "ar": "الانتظار الدائري وحالات عدم الأمان وخوارزمية المصرفي مفاهيم نظرية يصعب استيعابها من الرسوم الثابتة في الكتب."
+    },
+    "solution": {
+      "en": "Created a zero-dependency interactive SVG visualizer where users add processes, request/release resources, detect cycles in real time, and trigger recovery.",
+      "ar": "بناء محاكي تفاعلي بـ SVG يتيح إضافة العمليات وطلب وتحرير الموارد واكتشاف الدورات لحظياً وتشغيل التعافي."
+    },
+    "role": {
+      "en": "Graph cycle detection (DFS), Banker's Algorithm implementation, SVG graph renderer, and dark-mode UI.",
+      "ar": "تنفيذ خوارزمية اكتشاف الدورات (DFS) وخوارزمية Banker's ومحرك الرسم بـ SVG والواجهة الداكنة."
+    },
+    "challenges": [
+      {
+        "en": "Synchronizing matrix state (Allocation, Request, MaxClaim) with dynamic SVG node/edge rendering.",
+        "ar": "مزامنة مصفوفات الموارد مع الرسم الديناميكي للعقد والأسهم في SVG."
+      }
+    ],
+    "features": [
+      { "en": "Real-time Safe / Unsafe / Deadlock state transitions", "ar": "انتقالات فورية بين حالات Safe وUnsafe وDeadlock" },
+      { "en": "DFS Circular Wait detection + Banker's Algorithm avoidance", "ar": "اكتشاف الانتظار الدائري بـ DFS وتجنب الاختناق بـ Banker's" },
+      { "en": "Manual & Auto Recovery with live Event Log", "ar": "تعافٍ يدوي وتلقائي مع سجل أحداث مباشر" }
+    ],
+    "architecture": ["Control Panel", "Allocation & Request Matrices", "DFS Cycle Detector", "Banker's Safety Check", "SVG RAG Renderer"],
+    "codeSnippet": {
+      "language": "js",
+      "code": "if (recStack.has(neighbor)) {\n  const cycle = path.slice(path.indexOf(neighbor));\n  return { isDeadlocked: true, involved: cycle };\n}"
+    },
+    "tech": ["JavaScript", "HTML", "CSS"],
+    "cover": "assets/img/projects/deadlock-visualizer-pro/cover.png",
+    "gallery": [
+      "assets/img/projects/deadlock-visualizer-pro/cover.png",
+      "assets/img/projects/deadlock-visualizer-pro/safe-state.png",
+      "assets/img/projects/deadlock-visualizer-pro/unsafe-state.png"
+    ],
+    "github": "https://github.com/Ali-Zakaria-gh/Deadlock-Visualizer-Pro",
+    "live": "https://ali-zakaria-gh.github.io/Deadlock-Visualizer-Pro/",
+    "interactive": "deadlock"
+  },
+  {
+    "slug": "playfair-cipher-visualizer",
+    "title": "Playfair Cipher Visualizer",
+    "category": ["CS Visualizers"],
+    "featured": true,
+    "summary": {
+      "en": "Interactive cryptography tool animating the 5×5 Playfair key matrix and step-by-step digraph encryption/decryption rules.",
+      "ar": "أداة تشفير تفاعلية تعرض مصفوفة Playfair (5×5) وتوضح خطوات التشفير وفك التشفير لكل زوج أحرف لحظياً."
+    },
+    "problem": {
+      "en": "Students learning classical symmetric ciphers often mix up Playfair's row-shift, column-shift, and rectangle-swap rules.",
+      "ar": "كثيراً ما يخلط الطلاب عند تعلم التشفير الكلاسيكي بين قواعد الصف والعمود والمستطيل في خوارزمية Playfair."
+    },
+    "solution": {
+      "en": "Built an animated 5×5 key square visualizer with color-coded rule highlighting, live step logging, and separate Encrypt/Decrypt modes.",
+      "ar": "تصميم أداة تفاعلية لمصفوفة 5×5 تبرز القاعدة المطبقة بالألوان مع سجل خطوات مباشر ووضعي تشفير وفك تشفير."
+    },
+    "role": {
+      "en": "Playfair cipher engine, digraph preprocessing, animated grid highlighting, and cyber-security dark UI.",
+      "ar": "بناء محرك Playfair ومعالجة أزواج الأحرف وتظليل الشبكة المتحرك وتصميم الواجهة الداكنة."
+    },
+    "challenges": [
+      {
+        "en": "Handling repeated-letter digraph padding (X insertion) and I/J normalization cleanly.",
+        "ar": "معالجة الأحرف المكررة في نفس الزوج وإدراج X وتوحيد I/J بدقة."
+      }
+    ],
+    "features": [
+      { "en": "Live 5×5 matrix generation from any keyword", "ar": "توليد فوري لمصفوفة 5×5 من أي كلمة مفتاحية" },
+      { "en": "Step-by-step rule log (Row / Column / Rectangle)", "ar": "سجل خطوات تفصيلي لكل قاعدة (صف / عمود / مستطيل)" },
+      { "en": "One-click copy & instant Encrypt/Decrypt mode switch", "ar": "نسخ فوري وتبديل سلس بين التشفير وفك التشفير" }
+    ],
+    "architecture": ["Keyword Sanitizer", "5×5 Matrix Builder", "Digraph Engine", "Rule Highlighter", "Step Logger"],
+    "codeSnippet": {
+      "language": "js",
+      "code": "if (r1 === r2) return [grid[r1][(c1 + shift) % 5], grid[r2][(c2 + shift) % 5]];\nif (c1 === c2) return [grid[(r1 + shift) % 5][c1], grid[(r2 + shift) % 5][c2]];\nreturn [grid[r1][c2], grid[r2][c1]];"
+    },
+    "tech": ["JavaScript", "HTML", "CSS"],
+    "cover": "assets/img/projects/playfair-cipher-visualizer/cover.png",
+    "gallery": [
+      "assets/img/projects/playfair-cipher-visualizer/cover.png",
+      "assets/img/projects/playfair-cipher-visualizer/default.png"
+    ],
+    "github": "https://github.com/Ali-Zakaria-gh/Playfair-Cipher-Visualizer",
+    "live": "https://ali-zakaria-gh.github.io/Playfair-Cipher-Visualizer/",
+    "interactive": "playfair"
+  },
+  {
+    "slug": "java-restaurant-system",
+    "title": "Java Restaurant System",
+    "category": ["Desktop"],
+    "featured": true,
+    "summary": {
+      "en": "Desktop Fine-Dining Restaurant Management & Ordering System (M.A.T.H. Kitchen) built with Java Swing and MySQL JDBC.",
+      "ar": "تطبيق سطح مكتب لإدارة وطلبات مطعم فاخر مبني بلغة Java Swing ومربوط بقاعدة بيانات MySQL عبر JDBC."
+    },
+    "problem": {
+      "en": "Demonstrating clean Object-Oriented Programming and persistent relational storage in a responsive desktop restaurant ordering workflow.",
+      "ar": "تطبيق مبادئ البرمجة كائنية التوجه والربط الفعلي بقواعد البيانات في تطبيق سطح مكتب عملي لإدارة طلبات المطعم."
+    },
+    "solution": {
+      "en": "Architected a modular Java Swing desktop app using CardLayout views, dedicated AuthService & OrderRepository classes, and MySQL JDBC persistence.",
+      "ar": "تصميم تطبيق Java Swing معياري بنظام CardLayout وفصل خدمات المصادقة ومستودع الطلبات والربط مع MySQL."
+    },
+    "role": {
+      "en": "OOP class hierarchy, Swing UI panels, JDBC repository layer, and MySQL schema.",
+      "ar": "تصميم هيكل الـ OOP، وواجهات Swing، وطبقة الاتصال JDBC، ومخطط MySQL."
+    },
+    "challenges": [
+      {
+        "en": "Structuring Swing layouts and image scaling so dish cards stay clean across window resizes.",
+        "ar": "تنظيم تخطيطات Swing وتحجيم الصور بدقة للحفاظ على تناسق البطاقات."
+      }
+    ],
+    "features": [
+      { "en": "MySQL-backed Login & Sign Up authentication", "ar": "تسجيل دخول وإنشاء حساب مرتبط بـ MySQL" },
+      { "en": "Visual dish catalog with category filtering & cart", "ar": "قائمة أطباق مرئية مع فلترة حسب التصنيف وسلة طلبات" },
+      { "en": "Invoice dialog & persistent Order History", "ar": "فاتورة رقمية وسجل طلبات محفوظ في قاعدة البيانات" }
+    ],
+    "architecture": ["Java Swing JFrame", "CardLayout Panels", "AuthService & OrderRepository", "JDBC Driver", "MySQL Database"],
+    "codeSnippet": {
+      "language": "java",
+      "code": "PreparedStatement ps = conn.prepareStatement(\n  \"INSERT INTO orders (user_email, total_price) VALUES (?, ?)\",\n  Statement.RETURN_GENERATED_KEYS);"
+    },
+    "tech": ["Java", "MySQL"],
+    "cover": "assets/img/projects/java-restaurant-system/cover.png",
+    "gallery": [
+      "assets/img/projects/java-restaurant-system/cover.png",
+      "assets/img/projects/java-restaurant-system/home.png",
+      "assets/img/projects/java-restaurant-system/login.png"
+    ],
+    "github": "https://github.com/Ali-Zakaria-gh/Java-Restaurant-Management-System",
+    "live": "",
+    "interactive": null
+  },
+  {
+    "slug": "nursync",
+    "title": "NurSync Platform",
+    "category": ["Full-Stack"],
+    "featured": false,
+    "summary": {
+      "en": "Full-stack web platform coordinating educational programs and training activities for nursing staff across hospitals.",
+      "ar": "منصة ويب متكاملة لتنسيق الأنشطة التعليمية والبرامج التدريبية للكوادر التمريضية في المستشفيات."
+    },
+    "problem": {
+      "en": "Hospital nursing departments struggle to coordinate recurring training schedules, attendance, and educational materials across units.",
+      "ar": "تواجه أقسام التمريض صعوبة في تنسيق جداول التدريب المستمر والحضور والمواد التعليمية بين الوحدات."
+    },
+    "solution": {
+      "en": "Built a centralized PHP + MySQL coordination platform streamlining program scheduling, registration, and staff training records.",
+      "ar": "بناء منصة مركزية بـ PHP وMySQL لتسهيل جدولة البرامج التدريبية والتسجيل ومتابعة السجلات."
+    },
+    "role": {
+      "en": "Full-stack PHP & MySQL implementation and responsive frontend views.",
+      "ar": "تطوير الواجهة الأمامية والخلفية باستخدام PHP وMySQL."
+    },
+    "challenges": [
+      {
+        "en": "Designing a clear data model connecting hospitals, nursing staff, and training sessions.",
+        "ar": "تصميم نموذج بيانات واضح يربط المستشفيات والكادر التمريضي والجلسات التدريبية."
+      }
+    ],
+    "features": [
+      { "en": "Centralized nursing training & workshop coordination", "ar": "تنسيق مركزي للبرامج والورش التدريبية للتمريض" },
+      { "en": "PHP + MySQL relational backend", "ar": "خلفية علائقية مبنية بـ PHP وMySQL" }
+    ],
+    "architecture": ["HTML/CSS/JS UI", "PHP Controllers", "MySQL Relational DB"],
+    "codeSnippet": {
+      "language": "php",
+      "code": "$stmt = $pdo->prepare('SELECT * FROM training_sessions WHERE hospital_id = ?');\n$stmt->execute([$hospitalId]);"
+    },
+    "tech": ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
+    "cover": "assets/img/projects/nursync/cover.svg",
+    "gallery": ["assets/img/projects/nursync/cover.svg"],
+    "github": "https://github.com/Ali-Zakaria-gh/NurSync-Platform",
+    "live": "",
+    "interactive": null
+  },
+  {
+    "slug": "arenabook",
+    "title": "ArenaBook",
+    "category": ["AI & Web"],
+    "featured": false,
+    "summary": {
+      "en": "Interactive multi-role frontend prototype for sports court booking (Football, Padel, Basketball, Tennis, Volleyball) and player matching.",
+      "ar": "نموذج واجهة تفاعلي متعدد الأدوار لحجز الملاعب الرياضية والبحث عن لاعبين (كرة قدم، بادل، سلة، تنس، طائرة)."
+    },
+    "problem": {
+      "en": "Sports players need a fast way to discover nearby courts and find teammates for open matches, while court owners need reservation visibility.",
+      "ar": "يحتاج اللاعبون لطريقة سريعة لاكتشاف الملاعب وإيجاد لاعبين لإكمال الفريق، بينما يحتاج ملاك الملاعب لمتابعة الحجوزات."
+    },
+    "solution": {
+      "en": "Designed a rich single-page interactive prototype with localStorage state persistence across Player, Court Owner, and Admin portals.",
+      "ar": "تصميم تطبيق واجهة متكامل بحفظ حالة محلي يغطي بوابات اللاعب ومالك الملعب والإدارة."
+    },
+    "role": {
+      "en": "UI/UX design, client-side state store, multi-role views, and interactive booking flow.",
+      "ar": "تصميم الواجهة وتجربة المستخدم، وإدارة الحالة المحلية، وتدفق الحجز والبحث عن لاعبين."
+    },
+    "challenges": [
+      {
+        "en": "Keeping bookings, analytics KPIs, and court listings synchronized client-side across 3 roles.",
+        "ar": "مزامنة الحجوزات والإحصائيات وقوائم الملاعب فورياً بين الأدوار الثلاثة."
+      }
+    ],
+    "features": [
+      { "en": "3 switchable roles: Player, Owner Analytics, Admin Control", "ar": "3 أدوار قابلة للتبديل: لاعب، مالك ملعب، وإدارة" },
+      { "en": "Sport filters, time-slot booking & open-match player finder", "ar": "فلترة حسب الرياضة وحجز أوقات وبحث عن لاعبين" }
+    ],
+    "architecture": ["SPA Views", "ArenaBook State Store", "localStorage Persistence"],
+    "codeSnippet": {
+      "language": "js",
+      "code": "store.setRole(role);\nrenderActiveView(role === 'owner' ? 'view-owner-analytics' : 'view-player-courts');"
+    },
+    "tech": ["JavaScript", "HTML", "CSS"],
+    "cover": "assets/img/projects/arenabook/cover.png",
+    "gallery": [
+      "assets/img/projects/arenabook/cover.png",
+      "assets/img/projects/arenabook/owner-analytics.png",
+      "assets/img/projects/arenabook/admin-control.png"
+    ],
+    "github": "https://github.com/Ali-Zakaria-gh/ArenaBook-Court-Booking",
+    "live": "https://ali-zakaria-gh.github.io/ArenaBook-Court-Booking/",
+    "interactive": null
+  },
+  {
+    "slug": "juthour",
+    "title": "Juthour (جذور)",
+    "category": ["AI & Web"],
+    "featured": false,
+    "summary": {
+      "en": "Interactive Arabic RTL frontend prototype showcasing Saudi historical landmarks with a Leaflet.js map, accessibility toolbar, and simulated AR guide.",
+      "ar": "نموذج ويب عربي تفاعلي يستعرض المعالم التاريخية السعودية عبر خريطة Leaflet وشريط سهولة وصول وتجربة واقع معزز."
+    },
+    "problem": {
+      "en": "Historical heritage information is often presented as static text rather than an accessible, visual exploration experience.",
+      "ar": "غالباً ما تُعرض المعلومات التراثية كنصوص جامدة بدلاً من تجربة استكشاف بصرية وتفاعلية ميسّرة."
+    },
+    "solution": {
+      "en": "Built a responsive Arabic RTL web prototype combining Leaflet.js landmark mapping, Web Speech API narration, high-contrast/font-scaling controls, and an AR camera concept.",
+      "ar": "تطوير نموذج ويب عربي يجمع خريطة Leaflet التفاعلية، وقارئ النصوص الصوتي، وأدوات التباين وتكبير الخط، وتجربة الواقع المعزز."
+    },
+    "role": {
+      "en": "Frontend interface architecture, interactive Leaflet.js map integration, and accessibility controls.",
+      "ar": "تطوير الواجهات الأمامية ودمج خريطة Leaflet التفاعلية وأدوات سهولة الوصول."
+    },
+    "challenges": [
+      {
+        "en": "Delivering smooth Arabic RTL typography alongside high-contrast accessibility modes.",
+        "ar": "تقديم تصميم عربي RTL متناسق يدعم وضع التباين العالي وتكبير الخط بسلاسة."
+      }
+    ],
+    "features": [
+      { "en": "Interactive Saudi heritage map with landmark previews", "ar": "خريطة تراثية تفاعلية للمعالم السعودية مع نوافذ معاينة" },
+      { "en": "Accessibility toolbar: Page Reader, High Contrast, Font Scaling", "ar": "شريط سهولة الوصول: قارئ النصوص، تباين عالٍ، تكبير الخط" },
+      { "en": "Simulated AR camera scan with Arabic voice narration", "ar": "محاكاة مسح واقع معزز مع وصف صوتي بالعربية" }
+    ],
+    "architecture": ["Arabic RTL UI", "Leaflet.js Map", "Web Speech API", "Accessibility Controls"],
+    "codeSnippet": {
+      "language": "js",
+      "code": "const utterance = new SpeechSynthesisUtterance(description);\nutterance.lang = 'ar-SA';\nspeechSynthesis.speak(utterance);"
+    },
+    "tech": ["HTML", "CSS", "JavaScript"],
+    "cover": "assets/img/projects/juthour/cover.png",
+    "gallery": [
+      "assets/img/projects/juthour/cover.png",
+      "assets/img/projects/juthour/map.png",
+      "assets/img/projects/juthour/community.png"
+    ],
+    "github": "https://github.com/Ali-Zakaria-gh/Juthour-Saudi-Heritage",
+    "live": "https://ali-zakaria-gh.github.io/Juthour-Saudi-Heritage/",
+    "interactive": null
+  }
+]

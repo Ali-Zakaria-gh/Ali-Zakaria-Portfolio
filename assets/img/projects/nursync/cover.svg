@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1320"/>
+      <stop offset="55%" stop-color="#112233"/>
+      <stop offset="100%" stop-color="#0B0D12"/>
+    </linearGradient>
+    <radialGradient id="accent" cx="80%" cy="25%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#accent)"/>
+  <rect x="80" y="90" width="1040" height="495" rx="28" fill="#12151C" fill-opacity="0.72" stroke="#22D3EE" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="150" cy="175" r="28" fill="#22D3EE" fill-opacity="0.16" stroke="#22D3EE" stroke-width="2"/>
+  <path d="M136 175h28M150 161v28" stroke="#22D3EE" stroke-width="4" stroke-linecap="round"/>
+  <text x="200" y="185" fill="#22D3EE" font-family="monospace" font-size="24">HEALTHCARE COORDINATION PLATFORM</text>
+  <text x="122" y="320" fill="#E8EAF0" font-family="system-ui, sans-serif" font-weight="700" font-size="68">NurSync Platform</text>
+  <text x="122" y="385" fill="#8A90A2" font-family="system-ui, sans-serif" font-size="28">Hospital Nursing Education &amp; Training Management</text>
+  <g font-family="monospace" font-size="20" fill="#22D3EE">
+    <rect x="122" y="450" width="110" height="44" rx="22" fill="#22D3EE" fill-opacity="0.12" stroke="#22D3EE" stroke-opacity="0.35"/>
+    <text x="177" y="478" text-anchor="middle">PHP 8</text>
+    <rect x="248" y="450" width="120" height="44" rx="22" fill="#22D3EE" fill-opacity="0.12" stroke="#22D3EE" stroke-opacity="0.35"/>
+    <text x="308" y="478" text-anchor="middle">MySQL</text>
+    <rect x="384" y="450" width="160" height="44" rx="22" fill="#22D3EE" fill-opacity="0.12" stroke="#22D3EE" stroke-opacity="0.35"/>
+    <text x="464" y="478" text-anchor="middle">JavaScript</text>
+  </g>
+</svg>

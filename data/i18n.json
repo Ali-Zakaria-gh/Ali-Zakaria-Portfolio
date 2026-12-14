@@ -1,0 +1,296 @@
+{
+  "en": {
+    "meta": {
+      "title": "Ali Zakaria — Computer Science Student & Full-Stack Developer",
+      "description": "Don't read my portfolio. Run it. Interactive software engineering portfolio featuring in-browser AI hand-gesture navigation, live CS visualizers, and full-stack web systems."
+    },
+    "nav": {
+      "projects": "Projects",
+      "stack": "Stack",
+      "journey": "Journey",
+      "contact": "Contact",
+      "recruiter": "Recruiter",
+      "engineer": "Engineer",
+      "paletteHint": "Search"
+    },
+    "hero": {
+      "eyebrow": "DON'T READ MY PORTFOLIO. RUN IT.",
+      "name": "Ali Zakaria",
+      "title": "Computer Science Student & Full-Stack Developer",
+      "tagline": "I build things that see, think, and explain themselves.",
+      "bio": "Focused on full-stack web engineering, client-side AI, and interactive computer science tools across ASP.NET Core, Django, PHP, Java, and modern JavaScript.",
+      "ctaProjects": "View Projects",
+      "ctaGithub": "GitHub",
+      "ctaContact": "Contact Me",
+      "ctaCv": "Download CV",
+      "ctaGesture": "Navigate with your hand",
+      "gesturePrivacy": "100% on-device camera processing. No video is ever uploaded.",
+      "gestureMobileNote": "Hand-gesture navigation is available on desktop browsers with a webcam."
+    },
+    "stack": {
+      "eyebrow": "VERIFIED BY CODE",
+      "title": "Tech Stack",
+      "subtitle": "Hover any skill to highlight matching projects. Click to filter the showcase.",
+      "clearFilter": "Clear skill filter"
+    },
+    "projects": {
+      "eyebrow": "INTERACTIVE SHOWCASE",
+      "title": "Featured Projects",
+      "subtitle": "Every project is backed by real code. Cards marked Interactive run live inside this page.",
+      "all": "All",
+      "tryIt": "Try it live",
+      "closeDemo": "Hide demo",
+      "github": "GitHub",
+      "live": "Live Demo",
+      "details": "Case Study",
+      "interactiveBadge": "Interactive",
+      "showingFiltered": "Filtered by skill:",
+      "empty": "No projects match this filter yet.",
+      "modal": {
+        "problem": "The Problem",
+        "solution": "The Solution",
+        "architecture": "Architecture",
+        "role": "Key Contributions",
+        "challenges": "Challenges & Engineering Decisions",
+        "features": "Key Features",
+        "code": "Technical Highlight",
+        "gallery": "Screenshots",
+        "links": "Project Links",
+        "copyLink": "Copy Share Link",
+        "linkCopied": "Project link copied ✓"
+      }
+    },
+    "journey": {
+      "eyebrow": "MILESTONES",
+      "title": "Engineering Journey",
+      "subtitle": "Key academic milestones and hands-on systems built along the way.",
+      "items": [
+        {
+          "period": "2026",
+          "title": "In-Browser AI & Full-Stack Accessibility",
+          "org": "King Faisal University (CCSIT)",
+          "desc": "Built CafeSign AI (MediaPipe + TensorFlow.js + PHP 8 MVC), Volunteer2030 (ASP.NET Core .NET 10), and Hassawi Bulbul (Django 5.2 with 58 automated tests)."
+        },
+        {
+          "period": "2025",
+          "title": "Systems, Security & Interactive Visualizers",
+          "org": "Core CS Coursework",
+          "desc": "Engineered Deadlock Visualizer Pro (Operating Systems), Playfair Cipher Visualizer (Computer Security), and ArenaBook multi-role web prototype."
+        },
+        {
+          "period": "2024",
+          "title": "Object-Oriented Design & Desktop Databases",
+          "org": "Software Engineering Foundations",
+          "desc": "Developed M.A.T.H. Kitchen in Java Swing with MySQL JDBC, mastering OOP architecture, relational schemas, and UI state management."
+        },
+        {
+          "period": "2023",
+          "title": "Started B.Sc. in Computer Science",
+          "org": "King Faisal University",
+          "desc": "Built strong foundations in C++, data structures, algorithms, databases, and web technologies."
+        }
+      ]
+    },
+    "github": {
+      "eyebrow": "LIVE TELEMETRY",
+      "title": "GitHub Activity",
+      "subtitle": "Fetched live from the public GitHub API and cached locally for 6 hours.",
+      "repos": "Public Repositories",
+      "stars": "Total Stars",
+      "topLang": "Top Languages",
+      "latestPush": "Latest Pushed Repo",
+      "fallback": "GitHub API rate limit reached — showing cached profile summary."
+    },
+    "contact": {
+      "eyebrow": "LET'S BUILD SOMETHING",
+      "title": "Get in Touch",
+      "subtitle": "Open to software engineering internships, co-op training, and full-stack collaborations.",
+      "githubLabel": "GitHub",
+      "githubSub": "Explore repositories & source code",
+      "linkedinLabel": "LinkedIn",
+      "linkedinSub": "Connect professionally",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone / WhatsApp",
+      "copy": "Copy",
+      "copied": "Copied ✓",
+      "waveGreeting": "Hey! Let's talk — email copied ✓"
+    },
+    "footer": {
+      "built": "Built from scratch with Vanilla JS. No frameworks.",
+      "backToTop": "Back to top"
+    },
+    "gesture": {
+      "consentTitle": "Enable Hand-Gesture Navigation",
+      "consentBody": "Your camera is processed locally on your device using MediaPipe. No video frames are ever recorded or uploaded.",
+      "guidePoint": "Index finger → Move cursor",
+      "guidePinch": "Thumb + Index pinch → Click",
+      "guidePalm": "Open palm up/down → Scroll",
+      "guideWave": "Wave in Contact → Copy email",
+      "guideFist": "Hold fist 1s → Exit mode",
+      "start": "Start Camera",
+      "cancel": "Cancel",
+      "exit": "Exit",
+      "loading": "Loading model…",
+      "tracking": "Tracking hand",
+      "noHand": "Show your hand",
+      "denied": "Camera permission denied or unavailable. You can keep browsing normally."
+    },
+    "palette": {
+      "placeholder": "Type a command, tech, or project… (try 'django' or 'sudo hire ali')",
+      "empty": "No matching commands or projects.",
+      "groups": {
+        "projects": "Projects",
+        "sections": "Sections",
+        "actions": "Quick Actions"
+      },
+      "easterEgg": "Access granted ✓ — let's talk! Scrolling to Contact…"
+    }
+  },
+  "ar": {
+    "meta": {
+      "title": "علي زكريا — طالب علوم حاسب ومطور ويب متكامل",
+      "description": "لا تقرأ ملف أعمالي، جرّبه بنفسك. بورتفوليو تفاعلي يضم التحكم بإشارات اليد عبر الذكاء الاصطناعي في المتصفح وتجارب حية لمشاريع علوم الحاسب."
+    },
+    "nav": {
+      "projects": "المشاريع",
+      "stack": "المهارات",
+      "journey": "المسيرة",
+      "contact": "تواصل",
+      "recruiter": "توظيف",
+      "engineer": "مهندس",
+      "paletteHint": "بحث"
+    },
+    "hero": {
+      "eyebrow": "لا تقرأ ملف أعمالي. شغّله وجرّبه.",
+      "name": "علي زكريا",
+      "title": "طالب علوم حاسب ومطور برمجيات متكامل (Full-Stack)",
+      "tagline": "أبني أنظمة ترى، تفكّر، وتشرح نفسها.",
+      "bio": "متخصص في تطوير تطبيقات الويب المتكاملة، والذكاء الاصطناعي داخل المتصفح، وأدوات علوم الحاسب التفاعلية باستخدام ASP.NET Core وDjango وPHP وJava وJavaScript.",
+      "ctaProjects": "استعرض المشاريع",
+      "ctaGithub": "GitHub",
+      "ctaContact": "تواصل معي",
+      "ctaCv": "تحميل السيرة الذاتية",
+      "ctaGesture": "تصفّح بيدك",
+      "gesturePrivacy": "المعالجة تتم 100% على جهازك. لا يتم رفع أي فيديو أبداً.",
+      "gestureMobileNote": "التحكم بإشارات اليد متاح على متصفحات الكمبيوتر المزودة بكاميرا."
+    },
+    "stack": {
+      "eyebrow": "موثّق بالكود",
+      "title": "المهارات والتقنيات",
+      "subtitle": "مرّر المؤشر على أي مهارة لإبراز المشاريع التي تستخدمها، أو اضغط لفلترة المعرض.",
+      "clearFilter": "إلغاء فلتر المهارة"
+    },
+    "projects": {
+      "eyebrow": "معرض تفاعلي",
+      "title": "أبرز المشاريع",
+      "subtitle": "كل مشروع مدعوم بكود حقيقي. البطاقات الموسومة بـ (تفاعلي) تعمل مباشرة داخل هذه الصفحة.",
+      "all": "الكل",
+      "tryIt": "جرّبه الآن",
+      "closeDemo": "إخفاء التجربة",
+      "github": "GitHub",
+      "live": "معاينة حية",
+      "details": "دراسة الحالة",
+      "interactiveBadge": "تفاعلي",
+      "showingFiltered": "تصفية حسب المهارة:",
+      "empty": "لا توجد مشاريع مطابقة لهذا الفلتر حالياً.",
+      "modal": {
+        "problem": "المشكلة",
+        "solution": "الحل",
+        "architecture": "المعمارية (Architecture)",
+        "role": "أبرز المساهمات",
+        "challenges": "التحديات والقرارات الهندسية",
+        "features": "أبرز الميزات",
+        "code": "لقطة تقنية",
+        "gallery": "صور المشروع",
+        "links": "روابط المشروع",
+        "copyLink": "نسخ رابط المشروع",
+        "linkCopied": "تم نسخ الرابط ✓"
+      }
+    },
+    "journey": {
+      "eyebrow": "محطات رئيسية",
+      "title": "المسيرة التقنية",
+      "subtitle": "أبرز المحطات الأكاديمية والأنظمة العملية التي طوّرتها.",
+      "items": [
+        {
+          "period": "2026",
+          "title": "الذكاء الاصطناعي في المتصفح والأنظمة المتكاملة",
+          "org": "جامعة الملك فيصل (كلية علوم الحاسب)",
+          "desc": "تطوير CafeSign AI (MediaPipe + TensorFlow.js + PHP 8)، ومنصة Volunteer2030 بـ ASP.NET Core (.NET 10)، ومنصة Hassawi Bulbul بـ Django 5.2 مع 58 اختباراً آلياً."
+        },
+        {
+          "period": "2025",
+          "title": "أنظمة التشغيل، الأمن السيبراني، والمحاكيات التفاعلية",
+          "org": "مقررات علوم الحاسب الأساسية",
+          "desc": "بناء Deadlock Visualizer Pro (أنظمة التشغيل)، وPlayfair Cipher Visualizer (أمن المعلومات)، ونموذج ArenaBook التفاعلي."
+        },
+        {
+          "period": "2024",
+          "title": "البرمجة كائنية التوجه وتطبيقات سطح المكتب",
+          "org": "تأسيس هندسة البرمجيات",
+          "desc": "تطوير نظام مطعم M.A.T.H. Kitchen بلغة Java Swing مع MySQL JDBC وتطبيق مبادئ OOP وقواعد البيانات العلائقية."
+        },
+        {
+          "period": "2023",
+          "title": "بداية بكالوريوس علوم الحاسب",
+          "org": "جامعة الملك فيصل",
+          "desc": "بناء أساس متين في لغة C++ وهياكل البيانات والخوارزميات وقواعد البيانات وتقنيات الويب."
+        }
+      ]
+    },
+    "github": {
+      "eyebrow": "إحصائيات حية",
+      "title": "نشاط GitHub",
+      "subtitle": "تُسحب مباشرة من GitHub API العام وتُحفظ محلياً لمدة 6 ساعات.",
+      "repos": "المستودعات العامة",
+      "stars": "إجمالي النجوم",
+      "topLang": "أبرز اللغات",
+      "latestPush": "آخر مشروع محدّث",
+      "fallback": "تم الوصول لحد الطلبات — عرض ملخص محفوظ."
+    },
+    "contact": {
+      "eyebrow": "لنبني شيئاً مميزاً",
+      "title": "تواصل معي",
+      "subtitle": "متاح لفرص التدريب التعاوني (Co-op) والتطوير البرمجي المتكامل.",
+      "githubLabel": "GitHub",
+      "githubSub": "تصفح المستودعات والكود المصدري",
+      "linkedinLabel": "LinkedIn",
+      "linkedinSub": "تواصل مهنياً",
+      "emailLabel": "البريد الإلكتروني",
+      "phoneLabel": "الهاتف / واتساب",
+      "copy": "نسخ",
+      "copied": "تم النسخ ✓",
+      "waveGreeting": "أهلاً بك! تم نسخ البريد الإلكتروني ✓"
+    },
+    "footer": {
+      "built": "بُني من الصفر باستخدام Vanilla JS بدون أي إطارات عمل.",
+      "backToTop": "العودة للأعلى"
+    },
+    "gesture": {
+      "consentTitle": "تفعيل التصفح بإشارات اليد",
+      "consentBody": "تتم معالجة الكاميرا محلياً على جهازك باستخدام MediaPipe. لا يتم تسجيل أو رفع أي فيديو أبداً.",
+      "guidePoint": "السبابة ← تحريك المؤشر",
+      "guidePinch": "ضم الإبهام والسبابة ← نقرة (Click)",
+      "guidePalm": "تحريك الكف المفتوح للأعلى/الأسفل ← تمرير (Scroll)",
+      "guideWave": "تلويحة في قسم التواصل ← نسخ الإيميل",
+      "guideFist": "قبضة لمدة ثانية ← إغلاق الوضع",
+      "start": "تشغيل الكاميرا",
+      "cancel": "إلغاء",
+      "exit": "إغلاق",
+      "loading": "جاري تحميل النموذج…",
+      "tracking": "جاري التتبع",
+      "noHand": "أظهر يدك للكاميرا",
+      "denied": "تم رفض إذن الكاميرا أو غير متاحة. يمكنك متابعة التصفح بشكل طبيعي."
+    },
+    "palette": {
+      "placeholder": "ابحث عن مشروع، تقنية، أو أمر… (جرّب 'django' أو 'sudo hire ali')",
+      "empty": "لا توجد نتائج مطابقة.",
+      "groups": {
+        "projects": "المشاريع",
+        "sections": "الأقسام",
+        "actions": "أوامر سريعة"
+      },
+      "easterEgg": "تم منح الصلاحية ✓ — يسعدني تواصلك! جاري الانتقال لقسم التواصل…"
+    }
+  }
+}

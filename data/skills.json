@@ -1,0 +1,19 @@
+{
+  "groups": [
+    {
+      "id": "backend",
+      "label": { "en": "Backend & Frameworks", "ar": "تطوير الواجهات الخلفية والأُطر" },
+      "skills": ["ASP.NET Core", "Django", "PHP", "Java"]
+    },
+    {
+      "id": "frontend",
+      "label": { "en": "Frontend & UI", "ar": "تطوير الواجهات الأمامية" },
+      "skills": ["HTML", "CSS", "JavaScript", "Bootstrap"]
+    },
+    {
+      "id": "data-ai",
+      "label": { "en": "Databases & In-Browser AI", "ar": "قواعد البيانات والذكاء الاصطناعي" },
+      "skills": ["SQL Server", "MySQL", "TensorFlow.js", "MediaPipe"]
+    }
+  ]
+}
